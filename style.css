@@ -488,7 +488,8 @@ time { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
 /* What a blog post can hold besides paragraphs */
 /* The maintainer's card on the About page. Pointing at the portrait shows the face detector's boxes. */
 .keeper { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 1.75rem clamp(2rem, 5vw, 4rem); align-items: center; margin-top: 1.75rem; }
-.keeper h2 { margin: .3rem 0 .7rem; }
+.keeper h2 { margin: .3rem 0 .2rem; }
+.keeper .fellow { margin-block: 0 .9rem; font-weight: 600; font-style: italic; }
 .keeper p { max-width: 52ch; }
 .keeper .kind { margin: 0; color: var(--ink-soft); font-weight: 600; }
 .ways { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 1.1rem; font-weight: 600; }
