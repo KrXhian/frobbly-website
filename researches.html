@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<!--
+  Copyright 2026 Frobbly Foundation
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      https://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Researches - Frobbly Foundation</title>
+  <meta name="description" content="Published research by Kristian Moreno, Francis Nathanael De Villena, and co-authors.">
+  <!-- The picture and words shown when someone shares this page -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Frobbly Foundation">
+  <meta property="og:title" content="Researches">
+  <meta property="og:description" content="Published research by Kristian Moreno, Francis Nathanael De Villena, and co-authors.">
+  <meta property="og:url" content="https://frobbly.org/researches.html">
+  <meta property="og:image" content="https://frobbly.org/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frobbly the blue frog on a lily pad beside a yellow duck, with the words Frobbly Foundation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#a9cb74" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2b5145" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&amp;family=Google+Sans+Code:wght@400;600&amp;family=Zen+Maru+Gothic:wght@900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Remembering the two buttons without JavaScript: the choice travels in the address.
+       #~m = animations switched, #~n = night switched, #~mn = both. Every link inside the
+       site is written four times, one per choice, and style.css shows the one that fits.
+       A plain link still works; the next page just starts fresh. -->
+  <span hidden id="~"></span><span hidden id="~m"></span><span hidden id="~n"></span><span hidden id="~mn"></span>
+  <!-- Pond drawings, reused below with <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pad" viewBox="-110 -75 220 150" overflow="visible">
+      <path d="M0 0L99 -8.6A100 62 0 1 1 81.9 -35.6Z" transform="translate(16 26)" style="fill:var(--pad-shadow)" opacity=".35"/>
+      <path d="M0 0L99 -8.6A100 62 0 1 1 81.9 -35.6Z" transform="translate(0 7)" style="fill:var(--pad-side)"/>
+      <path d="M0 0L99 -8.6A100 62 0 1 1 81.9 -35.6Z" style="fill:var(--pad-top)"/>
+      <path d="M0 0L80 22M0 0L42 48M0 0L-14 55M0 0L-64 40M0 0L-88 6M0 0L-70 -34M0 0L-22 -54M0 0L34 -52" style="stroke:var(--pad-vein)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="flower" viewBox="-40 -40 80 80" overflow="visible">
+      <g transform="translate(9 14)" style="fill:var(--pad-shadow)" opacity=".28"><ellipse cy="-18" rx="12" ry="17"/><ellipse cy="18" rx="12" ry="17"/><ellipse cx="-18" rx="17" ry="12"/><ellipse cx="18" rx="17" ry="12"/></g>
+      <g style="fill:var(--petal-under)"><ellipse cy="19" rx="12.5" ry="17"/><ellipse cx="19" rx="17" ry="12.5"/></g>
+      <g style="fill:var(--petal)"><ellipse cy="-18" rx="12.5" ry="17"/><ellipse cx="-18" rx="17" ry="12.5"/><ellipse cy="17" rx="11" ry="15"/><ellipse cx="17" rx="15" ry="11"/></g>
+      <circle r="7.5" fill="#f0954a"/>
+      <g fill="#c45f22"><circle cx="-3" cy="-2" r="1.5"/><circle cx="3" cy="-3" r="1.5"/><circle cx="1" cy="3" r="1.5"/><circle cx="-4" cy="3" r="1.2"/></g>
+    </symbol>
+    <symbol id="fish" viewBox="-60 -16 100 32" overflow="visible">
+      <g class="joint" style="--a:3deg;--k:1.2;fill:var(--fish)" opacity=".5"><path d="M34 0C26 -8 14 -10 4 -9.5V9.5C14 10 26 8 34 0Z"/><g transform="translate(4 0)"><g class="joint" style="--a:6deg;--k:0.3"><g transform="translate(-14 0)"><g class="joint" style="--a:11deg;--k:0.7"><g transform="translate(-14 0)"><g class="joint" style="--a:16deg;--k:1.15"><g transform="translate(-10 0)"><g class="joint" style="--a:24deg;--k:1.6"><circle r="2.5"/><path d="M3 0L-24 -12C-19 -4 -19 4 -24 12Z"/></g></g><path d="M0 -4.5A4.5 4.5 0 0 1 0 4.5L-10 2.5V-2.5Z"/></g></g><path d="M0 -7.5A7.5 7.5 0 0 1 0 7.5L-14 4.5V-4.5Z"/></g></g><path d="M0 -9.5A9.5 9.5 0 0 1 0 9.5L-14 7.5V-7.5Z"/></g></g></g>
+    </symbol>
+    <symbol id="koi" viewBox="-86 -30 150 60" overflow="visible">
+      <!-- A spine of joints, each turning a beat after the one before it -->
+      <g class="joint" style="--a:3deg;--k:1.2" fill="currentColor">
+        <g transform="translate(28 -8)"><g class="fin"><path d="M2 0C-2 -12 -14 -19 -26 -19C-26 -11 -18 -3 -8 1Z"/></g></g><g transform="translate(28 8) scale(1 -1)"><g class="fin"><path d="M2 0C-2 -12 -14 -19 -26 -19C-26 -11 -18 -3 -8 1Z"/></g></g>
+        <g transform="translate(20 0)"><g class="joint" style="--a:5deg;--k:0.3"><g transform="translate(-15 0)"><g class="joint" style="--a:8deg;--k:0.65"><g transform="translate(-14 0)"><g class="joint" style="--a:10.5deg;--k:1"><g transform="translate(-13 0)"><g class="joint" style="--a:14deg;--k:1.35"><g transform="translate(-12 0)"><g class="joint" style="--a:17deg;--k:1.7"><g transform="translate(-11 0)"><g class="joint" style="--a:22deg;--k:2.05"><circle r="3"/><path d="M5 0C-7 -5 -15 -16 -39 -20C-33 -12 -27 -6 -21 0C-27 6 -33 12 -39 20C-15 16 -7 5 5 0Z"/></g></g><path d="M0 -4.6A4.6 4.6 0 0 1 0 4.6L-11 3V-3Z"/></g></g><path d="M0 -6.8A6.8 6.8 0 0 1 0 6.8L-12 4.6V-4.6Z"/></g></g><path d="M1 -7C-3 -14 -11 -17 -18 -16C-16 -11 -11 -7 -5 -5ZM1 7C-3 14 -11 17 -18 16C-16 11 -11 7 -5 5Z"/><path d="M0 -9A9 9 0 0 1 0 9L-13 6.8V-6.8Z"/><path d="M-2 -2C-5 -5 -10 -4 -11 0C-10 4 -5 6 -2 4C0 2 0 0 -2 -2Z" fill="#f0954a" opacity=".75"/></g></g><path d="M0 -10.6A10.6 10.6 0 0 1 0 10.6L-14 9V-9Z"/></g></g><path d="M0 -11A11 11 0 0 1 0 11L-15 10.6V-10.6Z"/><path d="M-2 -8.5C-7 -9.5 -12 -8 -13 -4C-13 1 -7 5 -3 3C1 1 1 -7 -2 -8.5Z" fill="#f0954a" opacity=".75"/></g></g>
+        <path d="M20 -11C25 -11.5 30 -11.5 34 -11.5C48 -11.5 57 -7 58 0C57 7 48 11.5 34 11.5C30 11.5 25 11.5 20 11Z"/>
+        <path d="M55 -1C53 -7 46 -10 38 -10C34 -4 40 5 47 5C52 5 55 2 55 -1Z" fill="#f0954a" opacity=".75"/>
+        <g fill="#12324a" opacity=".7"><circle cx="49" cy="-7.5" r="1.5"/><circle cx="49" cy="7.5" r="1.5"/></g>
+      </g>
+    </symbol>
+    <!-- Eyelids for the Frobbly logo, in the logo's own coordinates -->
+    <g id="lid-near"><circle cx="474" cy="730" r="60" fill="#3b98f2"/><path d="M420 738Q474 790 528 738" fill="none" stroke="#0a2c5c" stroke-width="12" stroke-linecap="round"/></g>
+    <g id="lid-far"><path d="M317 435A45 45 0 0 0 249 478A45 45 0 0 0 276 518C283 505 287 496 290 484C294 466 303 448 317 435Z" fill="#3f9cf3"/><path d="M256 488Q270 503 284 494" fill="none" stroke="#0a2c5c" stroke-width="9" stroke-linecap="round"/></g>
+    <symbol id="frog-body" viewBox="-85 -75 170 145" overflow="visible">
+      <ellipse cx="0" cy="58" rx="78" ry="13" style="fill:var(--frog-shadow)" opacity=".45"/>
+      <ellipse cx="-58" cy="50" rx="25" ry="13" style="fill:var(--frog-feet)"/><ellipse cx="58" cy="50" rx="25" ry="13" style="fill:var(--frog-feet)"/>
+      <circle cx="-35" cy="-44" r="25" style="fill:var(--frog)"/><circle cx="35" cy="-44" r="25" style="fill:var(--frog)"/>
+      <path d="M-70 34C-80 -14 -50 -50 0 -50S80 -14 70 34C66 66 -66 66 -70 34Z" style="fill:var(--frog)"/>
+      <path d="M-44 36C-46 10 -24 2 0 2S46 10 44 36C40 60 -40 60 -44 36Z" style="fill:var(--frog-belly)"/>
+      <ellipse cx="-20" cy="57" rx="15" ry="7.5" style="fill:var(--frog-feet)"/><ellipse cx="20" cy="57" rx="15" ry="7.5" style="fill:var(--frog-feet)"/>
+      <ellipse cx="-48" cy="-9" rx="10" ry="6" style="fill:var(--frog-cheek)"/><ellipse cx="48" cy="-9" rx="10" ry="6" style="fill:var(--frog-cheek)"/>
+      <path d="M-13 -14Q-6.500 -5 0 -13Q6.500 -5 13 -14" fill="none" stroke="#0a244a" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="frog-eyes" viewBox="-85 -75 170 145" overflow="visible">
+      <g style="display:var(--eyes-open)">
+        <circle cx="-35" cy="-45" r="17" fill="#fff"/><circle cx="35" cy="-45" r="17" fill="#fff"/>
+        <circle cx="-32" cy="-43" r="11" fill="#0a244a"/><circle cx="32" cy="-43" r="11" fill="#0a244a"/>
+        <circle cx="-28" cy="-47" r="3.500" fill="#fff"/><circle cx="36" cy="-47" r="3.500" fill="#fff"/>
+      </g>
+      <path style="display:var(--eyes-shut)" d="M-50 -45Q-35 -31 -20 -45M20 -45Q35 -31 50 -45" fill="none" stroke="#0a244a" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <path id="z" d="M-6 -6H6L-6 6H6" fill="none" stroke="#f3f6e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fffbd0"/><stop offset=".16" stop-color="#f4ef7a"/><stop offset=".34" stop-color="#d8e85a" stop-opacity=".42"/><stop offset="1" stop-color="#b9e04a" stop-opacity="0"/></radialGradient>
+    <symbol id="duck" viewBox="-85 -100 195 135" overflow="visible">
+      <path d="M-62 6C-80 -8 -84 -28 -76 -38C-64 -24 -50 -22 -36 -26C-20 -32 0 -32 10 -36C0 -76 24 -96 50 -94C78 -92 90 -68 82 -48C75 -32 67 -24 67 -8C67 18 40 32 0 32C-36 32 -56 22 -62 6Z" style="fill:var(--duck-body)"/>
+      <path d="M42 -92C38 -104 46 -110 54 -108C50 -104 52 -98 54 -93Z" style="fill:var(--duck-body)"/>
+      <path d="M81 -70C94 -73 107 -66 107 -59C104 -50 91 -48 80 -52Z" fill="#f0954a"/>
+      <ellipse style="display:var(--eyes-open)" cx="58" cy="-67" rx="4.500" ry="6.500" fill="#12324a"/><path style="display:var(--eyes-shut)" d="M51 -68Q58 -60 65 -68" fill="none" stroke="#12324a" stroke-width="3" stroke-linecap="round"/><ellipse cx="62" cy="-51" rx="7" ry="4.500" fill="#f9b45c"/>
+      <path d="M-44 -10C-28 -24 6 -22 18 -8C10 10 -30 12 -44 -10Z" style="fill:var(--duck-wing)"/>
+      <path d="M-63 5C-40 16 44 16 67 1C64 22 38 32 0 32C-36 32 -56 22 -63 5Z" style="fill:var(--water)" opacity=".68"/>
+      <path d="M-66 5C-40 17 44 17 71 1" fill="none" stroke="#fafaee" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="water" aria-hidden="true">
+    <svg class="koi tap k1" viewBox="-86 -30 150 60"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-69.6" cy="-9.1" r="4.4"/><circle cx="-82.6" cy="7.8" r="6"/><circle cx="-91.7" cy="-3.9" r="3.4"/><circle cx="-99.5" cy="10.4" r="4.4"/><circle cx="-108.6" cy="-7.8" r="5.5"/><circle cx="-119" cy="2.6" r="3.4"/></g><g class="flee"><use href="#koi" x="-86" y="-30" width="150" height="60"/><foreignObject x="-86" y="-30" width="150" height="60"><div><input type="radio" name="koi1" id="koi1a" class="a" autocomplete="off" hidden><input type="radio" name="koi1" id="koi1b" class="b" autocomplete="off" hidden><label for="koi1a"></label><label for="koi1b"></label></div></foreignObject></g></g></g></svg>
+    <svg class="koi tap k2" viewBox="-86 -30 150 60"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-69.6" cy="-9.1" r="4.4"/><circle cx="-82.6" cy="7.8" r="6"/><circle cx="-91.7" cy="-3.9" r="3.4"/><circle cx="-99.5" cy="10.4" r="4.4"/><circle cx="-108.6" cy="-7.8" r="5.5"/><circle cx="-119" cy="2.6" r="3.4"/></g><g class="flee"><use href="#koi" x="-86" y="-30" width="150" height="60"/><foreignObject x="-86" y="-30" width="150" height="60"><div><input type="radio" name="koi2" id="koi2a" class="a" autocomplete="off" hidden><input type="radio" name="koi2" id="koi2b" class="b" autocomplete="off" hidden><label for="koi2a"></label><label for="koi2b"></label></div></foreignObject></g></g></g></svg>
+    <svg class="koi tap k3" viewBox="-86 -30 150 60"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-69.6" cy="-9.1" r="4.4"/><circle cx="-82.6" cy="7.8" r="6"/><circle cx="-91.7" cy="-3.9" r="3.4"/><circle cx="-99.5" cy="10.4" r="4.4"/><circle cx="-108.6" cy="-7.8" r="5.5"/><circle cx="-119" cy="2.6" r="3.4"/></g><g class="flee"><use href="#koi" x="-86" y="-30" width="150" height="60"/><foreignObject x="-86" y="-30" width="150" height="60"><div><input type="radio" name="koi3" id="koi3a" class="a" autocomplete="off" hidden><input type="radio" name="koi3" id="koi3b" class="b" autocomplete="off" hidden><label for="koi3a"></label><label for="koi3b"></label></div></foreignObject></g></g></g></svg>
+    <svg class="koi tap k4" viewBox="-86 -30 150 60"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-69.6" cy="-9.1" r="4.4"/><circle cx="-82.6" cy="7.8" r="6"/><circle cx="-91.7" cy="-3.9" r="3.4"/><circle cx="-99.5" cy="10.4" r="4.4"/><circle cx="-108.6" cy="-7.8" r="5.5"/><circle cx="-119" cy="2.6" r="3.4"/></g><g class="flee"><use href="#koi" x="-86" y="-30" width="150" height="60"/><foreignObject x="-86" y="-30" width="150" height="60"><div><input type="radio" name="koi4" id="koi4a" class="a" autocomplete="off" hidden><input type="radio" name="koi4" id="koi4b" class="b" autocomplete="off" hidden><label for="koi4a"></label><label for="koi4b"></label></div></foreignObject></g></g></g></svg>
+    <svg class="koi tap k5" viewBox="-86 -30 150 60"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-69.6" cy="-9.1" r="4.4"/><circle cx="-82.6" cy="7.8" r="6"/><circle cx="-91.7" cy="-3.9" r="3.4"/><circle cx="-99.5" cy="10.4" r="4.4"/><circle cx="-108.6" cy="-7.8" r="5.5"/><circle cx="-119" cy="2.6" r="3.4"/></g><g class="flee"><use href="#koi" x="-86" y="-30" width="150" height="60"/><foreignObject x="-86" y="-30" width="150" height="60"><div><input type="radio" name="koi5" id="koi5a" class="a" autocomplete="off" hidden><input type="radio" name="koi5" id="koi5b" class="b" autocomplete="off" hidden><label for="koi5a"></label><label for="koi5b"></label></div></foreignObject></g></g></g></svg>
+  </div>
+  <svg class="bank" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1440V104C1290 92 1200 140 1040 128S800 84 640 104S360 156 210 146S60 128 0 136Z" fill="#4fa9b8" opacity=".45"/>
+    <path d="M0 0H1440V94C1290 82 1200 130 1040 118S800 74 640 94S360 146 210 136S60 118 0 126Z" fill="#6fa85a"/>
+    <path d="M0 0H1440V84C1290 72 1200 120 1040 108S800 64 640 84S360 136 210 126S60 108 0 116Z" fill="#a9cb74"/>
+  </svg>
+  <svg class="daisies a" viewBox="0 0 150 60" aria-hidden="true"><use href="#flower" x="4" y="14" width="26" height="26"/><use href="#flower" x="34" y="30" width="20" height="20"/><use href="#flower" x="104" y="8" width="22" height="22"/></svg>
+  <svg class="daisies b" viewBox="0 0 110 40" aria-hidden="true"><use href="#flower" x="10" y="4" width="20" height="20"/><use href="#flower" x="62" y="8" width="24" height="24"/></svg>
+
+  <!-- Fireflies, out only at night -->
+  <div class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <a class="skip k0" href="#main">Skip to content</a><a class="skip km" href="#main~m">Skip to content</a><a class="skip kn" href="#main~n">Skip to content</a><a class="skip kmn" href="#main~mn">Skip to content</a>
+  <header class="site-header">
+    <div class="brand">
+      <svg viewBox="-33 26 876 876" aria-hidden="true"><image href="images/frobbly-lilypad.svg" x="-33" y="26" width="876" height="876"/><use class="lid" href="#lid-far"/><use class="lid" href="#lid-near"/></svg>
+      Frobbly Foundation
+      <a class="k0" href="index.html" aria-label="Frobbly Foundation, home"></a><a class="km" href="index.html#~m" aria-label="Frobbly Foundation, home"></a><a class="kn" href="index.html#~n" aria-label="Frobbly Foundation, home"></a><a class="kmn" href="index.html#~mn" aria-label="Frobbly Foundation, home"></a>
+    </div>
+    <nav class="tabs" aria-label="Primary">
+      <a class="k0" href="index.html">Home</a><a class="km" href="index.html#~m">Home</a><a class="kn" href="index.html#~n">Home</a><a class="kmn" href="index.html#~mn">Home</a>
+      <a class="k0" href="blogs/index.html">Blog</a><a class="km" href="blogs/index.html#~m">Blog</a><a class="kn" href="blogs/index.html#~n">Blog</a><a class="kmn" href="blogs/index.html#~mn">Blog</a>
+      <a class="k0" href="about.html">About</a><a class="km" href="about.html#~m">About</a><a class="kn" href="about.html#~n">About</a><a class="kmn" href="about.html#~mn">About</a>
+      <a class="k0" href="softwares.html">Softwares</a><a class="km" href="softwares.html#~m">Softwares</a><a class="kn" href="softwares.html#~n">Softwares</a><a class="kmn" href="softwares.html#~mn">Softwares</a>
+      <a class="k0" href="researches.html" aria-current="page">Researches</a><a class="km" href="researches.html#~m" aria-current="page">Researches</a><a class="kn" href="researches.html#~n" aria-current="page">Researches</a><a class="kmn" href="researches.html#~mn" aria-current="page">Researches</a>
+    </nav>
+    <div class="night" title="Day / night"><a class="k0" href="#~n"><span class="to-night">Night mode</span><span class="to-day">Day mode</span></a><a class="km" href="#~mn"><span class="to-night">Night mode</span><span class="to-day">Day mode</span></a><a class="kn" href="#~"><span class="to-night">Night mode</span><span class="to-day">Day mode</span></a><a class="kmn" href="#~m"><span class="to-night">Night mode</span><span class="to-day">Day mode</span></a>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path class="crescent" d="M20.500 4.500A12 12 0 1 0 28 20.500A10 10 0 0 1 20.500 4.500Z"/><g class="sun"><circle cx="16" cy="16" r="6.500"/><path d="M16 2.500V5.500M16 26.500V29.500M2.500 16H5.500M26.500 16H29.500M6.500 6.500L8.600 8.600M23.400 23.400L25.500 25.500M6.500 25.500L8.600 23.400M23.400 8.600L25.500 6.500"/></g></svg></div>
+  </header>
+
+  <main id="main"><span class="at" id="main~m"></span><span class="at" id="main~n"></span><span class="at" id="main~mn"></span>
+    <div class="page-head">
+      <div>
+        <h1>Researches</h1>
+        <p>Our published research, and where to read it.</p>
+      </div>
+      <svg class="scene" viewBox="0 0 400 210" aria-hidden="true">
+        <g transform="translate(115 54)"><g transform="translate(0 0)"><g transform="translate(0 0)"><g class="swim tap" style="--r:120px;--r:120px;--r:120px;--dash:112.5px"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-63" cy="-10.5" r="5.1"/><circle cx="-78" cy="9" r="6.9"/><circle cx="-88.5" cy="-4.5" r="3.9"/><circle cx="-97.5" cy="12" r="5.1"/><circle cx="-108" cy="-9" r="6.3"/><circle cx="-120" cy="3" r="3.9"/></g><g class="flee"><use href="#fish" x="-75" y="-24" width="150" height="48"/><foreignObject x="-75" y="-40.8" width="150" height="81.6"><div><input type="radio" name="fish1" id="fish1a" class="a" autocomplete="off" hidden><input type="radio" name="fish1" id="fish1b" class="b" autocomplete="off" hidden><label for="fish1a"></label><label for="fish1b"></label></div></foreignObject></g></g></g></g></g></g></g>
+        <g transform="translate(210 117)"><g transform="translate(0 0)"><g transform="translate(0 0)"><g class="swim tap" style="--t:-8s;--r:96px;--r:96px;--r:96px;--dash:90px"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-50.4" cy="-8.4" r="4.1"/><circle cx="-62.4" cy="7.2" r="5.5"/><circle cx="-70.8" cy="-3.6" r="3.1"/><circle cx="-78" cy="9.6" r="4.1"/><circle cx="-86.4" cy="-7.2" r="5"/><circle cx="-96" cy="2.4" r="3.1"/></g><g class="flee"><use href="#fish" x="-60" y="-19" width="120" height="38"/><foreignObject x="-60" y="-32.3" width="120" height="64.6"><div><input type="radio" name="fish2" id="fish2a" class="a" autocomplete="off" hidden><input type="radio" name="fish2" id="fish2b" class="b" autocomplete="off" hidden><label for="fish2a"></label><label for="fish2b"></label></div></foreignObject></g></g></g></g></g></g></g>
+        <g transform="translate(105 170.5)"><g class="swim tap" style="--t:-14s;--r:72px;--dash:67.5px"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-37.8" cy="-6.3" r="3.1"/><circle cx="-46.8" cy="5.4" r="4.1"/><circle cx="-53.1" cy="-2.7" r="2.3"/><circle cx="-58.5" cy="7.2" r="3.1"/><circle cx="-64.8" cy="-5.4" r="3.8"/><circle cx="-72" cy="1.8" r="2.3"/></g><g class="flee"><use href="#fish" x="-45" y="-14.5" width="90" height="29"/><foreignObject x="-45" y="-24.6" width="90" height="49.3"><div><input type="radio" name="fish3" id="fish3a" class="a" autocomplete="off" hidden><input type="radio" name="fish3" id="fish3b" class="b" autocomplete="off" hidden><label for="fish3a"></label><label for="fish3b"></label></div></foreignObject></g></g></g></g></g>
+        <g class="bob tap"><g class="splash"><ellipse cx="330" cy="70" rx="40" ry="27.2"/><ellipse cx="330" cy="70" rx="40" ry="27.2"/><ellipse cx="330" cy="70" rx="40" ry="27.2"/></g><g class="dip"><use href="#flower" x="290" y="30" width="80" height="80"/><foreignObject x="290" y="30" width="80" height="80"><div><input type="radio" name="tap1" id="tap1a" class="a" autocomplete="off" hidden><input type="radio" name="tap1" id="tap1b" class="b" autocomplete="off" hidden><label for="tap1a"></label><label for="tap1b"></label></div></foreignObject></g></g>
+        <g class="bob tap" style="--t:-3s"><g class="splash"><ellipse cx="343" cy="165" rx="25" ry="17"/><ellipse cx="343" cy="165" rx="25" ry="17"/><ellipse cx="343" cy="165" rx="25" ry="17"/></g><g class="dip"><use href="#flower" x="318" y="140" width="50" height="50"/><foreignObject x="318" y="140" width="50" height="50"><div><input type="radio" name="tap2" id="tap2a" class="a" autocomplete="off" hidden><input type="radio" name="tap2" id="tap2b" class="b" autocomplete="off" hidden><label for="tap2a"></label><label for="tap2b"></label></div></foreignObject></g></g>
+      </svg>
+    </div>
+
+    <section class="swatch wide entry" id="davao-gulf-tide">
+      <svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="480" height="340" fill="#1c5fd0"/>
+            <circle cx="262" cy="84" r="34" fill="#ffd863"/>
+            <path class="tide" d="M0 150C60 84 112 84 170 150S290 216 340 150S440 90 480 130V340H0Z" fill="#4d93e3"/>
+            <path class="tide" style="--t:-1.7s" d="M0 212C54 166 108 170 160 212S270 258 326 212S430 172 480 200V340H0Z" fill="#8fc1f0"/>
+            <path class="tide" style="--t:-3.4s" d="M0 268C60 236 106 240 160 268S276 300 330 268S430 240 480 262V340H0Z" fill="#c9e3f9"/>
+            <path class="tide" d="M0 140C60 74 112 74 170 140S290 206 340 140S440 80 480 120" fill="none" stroke="#f0954a" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round"/>
+          </svg>
+      <div>
+        <h2><a href="https://www.researchgate.net/publication/394723383_Davao_Gulf_Tide_Level_Forecasting_with_Recurrent_Neural_Network_Models">Davao Gulf Tide Level Forecasting with Recurrent Neural Network Models</a></h2>
+        <p>This study explores how well Recurrent Neural Network (RNN) models predict tide levels in the Davao Gulf.</p>
+        <dl class="facts">
+          <div><dt>Published</dt><dd>Chapter, Jul 2025, Lecture Notes in Electrical Engineering</dd></div>
+          <div><dt>Authors</dt><dd>
+            <a href="https://www.researchgate.net/profile/Kent-Bordios">Kent Cyril Bordios</a>,
+            <strong><a href="https://www.researchgate.net/scientific-contributions/Francis-Nathanael-De-Villena-2322339693">Francis Nathanael De Villena</a></strong>,
+            <strong><a href="https://www.researchgate.net/profile/Kristian-Moreno-2">Kristian Moreno</a></strong>,
+            <a href="https://www.researchgate.net/scientific-contributions/Ivy-Kim-Dit-Machica-2322384815">Ivy Kim Dit Machica</a></dd></div>
+          <div><dt>Models</dt><dd>Long Short-Term Memory (LSTM), Gated Recurrent Unit (GRU), Bidirectional LSTM (Bi-LSTM+), Bidirectional GRU (Bi-GRU+)</dd></div>
+          <div><dt>Evaluated with</dt><dd>Mean Squared Error (MSE), Mean Absolute Error (MAE), Root Mean Squared Error (RMSE)</dd></div>
+          <div><dt>More</dt><dd><a href="https://www.researchgate.net/profile/Kristian-Moreno-2">All publications on ResearchGate</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- To add a paper, copy the <section class="swatch wide entry"> block above. -->
+  </main>
+
+  <div class="scrollbar" aria-hidden="true"><i></i></div>
+
+  <!-- Little Frobbly in the corner: click him to play or reduce the animations -->
+  <div class="motion"><svg viewBox="-85 -75 170 145" aria-hidden="true"><use href="#frog-body" x="-85" y="-75" width="170" height="145"/><g class="blink"><use href="#frog-eyes" x="-85" y="-75" width="170" height="145"/></g></svg><a class="k0" href="#~m"><span class="say"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></a><a class="km" href="#~"><span class="say"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></a><a class="kn" href="#~mn"><span class="say"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></a><a class="kmn" href="#~n"><span class="say"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></a></div>
+
+  <footer class="deep">
+    <svg class="swell" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V34C180 4 330 10 520 34S880 66 1060 40S1330 8 1440 26V70Z" fill="#12324a"/></svg>
+    <div class="inner">
+      <div class="sign">
+        <img src="images/frobbly-logo-small.webp" alt="" width="48" height="48">
+        <div>
+          <p>Frobbly Foundation, Davao, Philippines</p>
+          <p>Maintained by Kristian Moreno. Written in pure HTML and CSS.</p>
+        </div>
+      </div>
+      <ul>
+        <li><a href="https://github.com/KrXhian">GitHub</a></li>
+        <li><a href="https://www.researchgate.net/profile/Kristian-Moreno-2">ResearchGate</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

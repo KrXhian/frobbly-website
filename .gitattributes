@@ -1,0 +1,2 @@
+# GitHub leaves .github/ out of the Languages bar. This counts the blog builder.
+.github/blog/* -linguist-vendored

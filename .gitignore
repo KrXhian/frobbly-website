@@ -1,0 +1,5 @@
+# Skillweaver keeps its note history here. It stays on your computer.
+.skillweaver/
+# GitHub makes the blog's other pages from the notes in blogs/posts.
+/blogs/*.html
+!/blogs/index.html
