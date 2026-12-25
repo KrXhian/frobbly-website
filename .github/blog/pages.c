@@ -88,6 +88,12 @@ static char *list_file(int number)
     return b.s;
 }
 
+/* The Blog page is the folder's own page, so its address needs no file name. */
+static const char *list_link(int number)
+{
+    return number == 1 ? "./" : list_file(number);
+}
+
 Page list_page(const char *blog, int number, int pages)
 {
     static const char about[] = "Notes, essays, and updates from the Frobbly Foundation.";
@@ -112,9 +118,9 @@ Page list_page(const char *blog, int number, int pages)
     adds(&list, "    </ul>\n");
     if (pages > 1) {
         adds(&list, "    <nav class=\"pager\" aria-label=\"Blog pages\">\n      <div>");
-        if (number > 1) add_link(&list, list_file(number - 1), "Newer posts");
+        if (number > 1) add_link(&list, list_link(number - 1), "Newer posts");
         addall(&list, "</div>\n      <div>", count, "</div>\n      <div>", (char *)NULL);
-        if (number < pages) add_link(&list, list_file(number + 1), "Older posts");
+        if (number < pages) add_link(&list, list_link(number + 1), "Older posts");
         adds(&list, "</div>\n    </nav>\n");
     }
     return make_page(blog, list_file(number), "website", title.s, about, &heading, &list);
@@ -134,7 +140,7 @@ Page post_page(const char *blog, int i)
            "    <nav class=\"pager\" aria-label=\"More posts\">\n      <div>", (char *)NULL);
     if (i > 0) { adds(&content, "<span>Newer</span> "); add_post_link(&content, "", p - 1, p[-1].title); }
     adds(&content, "</div>\n      <div>");
-    add_link(&content, "index.html", "All posts");
+    add_link(&content, list_link(1), "All posts");
     adds(&content, "</div>\n      <div>");
     if (i + 1 < post_count) { adds(&content, "<span>Older</span> "); add_post_link(&content, "", p + 1, p[1].title); }
     adds(&content, "</div>\n    </nav>\n");
