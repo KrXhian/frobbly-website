@@ -18,7 +18,10 @@
    A pond seen from above: grass at the top, shallow water in the middle,
    deep water at the bottom. HTML and CSS only. */
 
+/* "only light" stops browsers with a forced dark mode from repainting the day colors.
+   The night colors have their own color-scheme. */
 :root {
+  color-scheme: only light;
   --water: #84cfd3;
   --water-shade: #4fa9b8;
   --foam: #e4f6f4;
@@ -80,16 +83,6 @@
 }
 
 /* Night, with its own colors, is in choice/night.css. */
-
-/* Registering these lets dusk fall gradually instead of all at once. */
-@property --water { syntax: "<color>"; inherits: true; initial-value: #84cfd3; }
-@property --middle { syntax: "<color>"; inherits: true; initial-value: #2f86bd; }
-@property --deep { syntax: "<color>"; inherits: true; initial-value: #12324a; }
-@property --bank { syntax: "<color>"; inherits: true; initial-value: #a9cb74; }
-@property --bank-edge { syntax: "<color>"; inherits: true; initial-value: #6fa85a; }
-@property --paper { syntax: "<color>"; inherits: true; initial-value: #fafaee; }
-@property --ink { syntax: "<color>"; inherits: true; initial-value: #12324a; }
-:root { transition: --water .7s, --middle .7s, --deep .7s, --bank .7s, --bank-edge .7s, --paper .7s, --ink .7s; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -207,10 +200,9 @@ body {
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
-  transition: background-color .18s, padding .18s;
 }
 
-.tabs a:hover { background: var(--tab-hover); }
+.tabs a:hover { background: var(--tab-hover); transition: background-color .18s; }
 
 .tabs a[aria-current] {
   background: var(--paper);
