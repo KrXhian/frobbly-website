@@ -9,4 +9,8 @@ I work as a data engineer and deep learning researcher in Davao, Philippines. Mu
 
 You will notice this website is written in pure HTML. There is no JavaScript: just HTML and CSS, plus a small C program that turns my notes into posts. Sites like Guido van Rossum's homepage, Richard Stallman's site, and Fabrice Bellard's pages prove that plain, well-structured HTML outlasts frameworks and stays fast and readable decades after it was written. A memorial and a workshop both deserve that kind of permanence.
 
+```languages
+Languages
+```
+
 Thank you for visiting.

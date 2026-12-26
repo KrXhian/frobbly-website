@@ -3,11 +3,18 @@
 
 /* Reading and writing files, and telling you when something is wrong. */
 
+#ifndef _WIN32
+#define _POSIX_C_SOURCE 200809L /* for popen */
+#endif
 #include "files.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#define popen _popen
+#define pclose _pclose
+#endif
 
 const char *current;
 
@@ -74,4 +81,17 @@ void write_file(const char *path, const Buf *b)
     FILE *f = fopen(path, "wb");
     if (!f) fail(path, "Can't write this file.");
     if (fwrite(b->s, 1, b->len, f) != b->len || fclose(f) != 0) fail(path, "Can't write this file.");
+}
+
+char *output_of(const char *command)
+{
+    Buf b = {0};
+    char chunk[4096];
+    size_t n;
+    FILE *f = popen(command, "r");
+    add(&b, "", 0);
+    if (!f) return b.s;
+    while ((n = fread(chunk, 1, sizeof chunk, f)) > 0) add(&b, chunk, n);
+    pclose(f);
+    return b.s;
 }

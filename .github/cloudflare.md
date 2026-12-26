@@ -11,7 +11,7 @@ The site has no JavaScript, and GitHub Pages can't set cookies. Cloudflare sits 
 
 ## The rules
 
-They live in the Cloudflare dashboard, under Rules. All are Transform Rules. The free plan allows 10.
+They live in the Cloudflare dashboard, under Rules. The first two kinds are Transform Rules, and the free plan allows 10 of those.
 
 ### URL Rewrite Rules
 
@@ -29,6 +29,14 @@ They live in the Cloudflare dashboard, under Rules. All are Transform Rules. The
 | `(http.request.uri.path eq "/choice/motion-flipped.svg")` | Add static | `set-cookie` | `motion=flipped; Path=/; Max-Age=31536000; Secure; SameSite=Lax` |
 | `(http.request.uri.path eq "/choice/motion-normal.svg")` | Add static | `set-cookie` | `motion=; Path=/; Max-Age=0; Secure; SameSite=Lax` |
 | `(starts_with(http.request.uri.path, "/choice/"))` | Set static | `cache-control` | `no-store` |
+
+### Cache Rules
+
+| When | Do |
+| --- | --- |
+| All incoming requests | Bypass cache |
+
+This one is only so a push shows up right away. Without it, Cloudflare keeps old copies of the styles and pictures for about 10 minutes.
 
 ## The settings
 

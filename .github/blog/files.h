@@ -23,4 +23,7 @@ int is_file(const char *path);
 char *read_file(const char *path);
 void write_file(const char *path, const Buf *b);
 
+/* What a command prints. Empty when it can't run. */
+char *output_of(const char *command);
+
 #endif

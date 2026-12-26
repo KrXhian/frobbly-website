@@ -31,6 +31,7 @@
  *     posts.c     reading a note: title, date, draft or not
  *     body.c      a note's blocks: paragraphs, lists, quotes, code
  *     tables.c    tables
+ *     languages.c the bar of languages this website is written in
  *     lines.c     telling a heading from a list item from a divider
  *     words.c     bold, italic, code and highlights
  *     links.c     links between posts and to other websites

@@ -5,6 +5,7 @@
 
 #include "body.h"
 #include "files.h"
+#include "languages.h"
 #include "lines.h"
 #include "tables.h"
 #include "words.h"
@@ -87,21 +88,23 @@ static void add_box(Body *y, const Str *line, size_t from, size_t to, size_t ind
 /* Each take_ function below looks at line i. When a block of its kind starts
    there, it writes the block and returns the line after it. Otherwise 0. */
 
-/* ``` a box of code ``` */
+/* ``` a box of code ```, or the languages bar */
 static size_t take_code(Body *y, const Str *line, size_t lines, size_t i)
 {
     size_t end, indent = indent_of(line[i]);
-    Str t = trim(line[i]);
+    Str t = trim(line[i]), name;
     size_t n = t.len ? run_of(t, t.s[0]) : 0;
     if (n < 3 || !(t.s[0] == '~' || (t.s[0] == '`' && find(t, n, '`') == t.len))) return 0;
-    if (starts(trim(part(t, n, t.len)), "mermaid"))
+    name = trim(part(t, n, t.len));
+    if (starts(name, "mermaid"))
         warning(current, "Diagrams need JavaScript, so this one shows as text.");
     for (end = i + 1; end < lines; end++) {
         Str close = trim(line[end]);
         if (run_of(close, t.s[0]) >= n && run_of(close, t.s[0]) == close.len) break;
     }
     start_block(y, indent);
-    add_box(y, line, i + 1, end, indent);
+    if (name.len == 9 && starts(name, "languages")) add_languages(&y->out, end > i + 1 ? trim(line[i + 1]) : part(t, 0, 0));
+    else add_box(y, line, i + 1, end, indent);
     return end + 1;
 }
 

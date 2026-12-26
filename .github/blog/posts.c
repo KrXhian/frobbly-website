@@ -3,9 +3,6 @@
 
 /* Reads the notes: their properties, titles, dates and names. */
 
-#ifndef _WIN32
-#define _POSIX_C_SOURCE 200809L /* for popen */
-#endif
 #include "posts.h"
 #include "files.h"
 #include "lines.h"
@@ -14,10 +11,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#ifdef _WIN32
-#define popen _popen
-#define pclose _pclose
-#endif
 
 Post *posts;
 int post_count;
@@ -72,23 +65,16 @@ static int valid_day(Str d)
 static void first_commit_day(const char *path, char day[11])
 {
     Buf cmd = {0};
-    char line[64];
+    const char *days;
+    Str line;
     time_t now = time(NULL);
-    FILE *git;
 
     strftime(day, 11, "%Y-%m-%d", localtime(&now));
     /* read_post has already refused any file name a shell could misread */
     addall(&cmd, "git --literal-pathspecs log --follow --diff-filter=A --format=%as -- \"", path, "\"", (char *)NULL);
-    git = popen(cmd.s, "r");
-    if (!git) return;
-    while (fgets(line, sizeof line, git)) { /* newest first, so the last one wins */
-        Str d;
-        d.s = line;
-        d.len = strlen(line);
-        d = trim(d);
-        if (valid_day(d)) memcpy(day, d.s, 10);
-    }
-    pclose(git);
+    days = output_of(cmd.s);
+    while (next_line(&days, &line)) /* newest first, so the last one wins */
+        if (valid_day(trim(line))) memcpy(day, trim(line).s, 10);
 }
 
 /* The words of a property: "quoted", 'quoted' or plain, perhaps with a # note. */
