@@ -64,6 +64,13 @@ jobs:
       - name: Turn the notes into blog posts
         run: tcc -Wall .github/blog/*.c -run @ blogs/posts/*.md
 
+      - name: Make the stylesheets for visitors who pressed a button
+        run: |
+          for name in night motion; do
+            sed 's/odd/EVEN/g; s/even/odd/g; s/EVEN/even/g; s/flipped/NORMAL/g; s/normal/flipped/g; s/NORMAL/normal/g' \
+              choice/$name.css > choice/$name-flipped.css
+          done
+
       - name: Leave the notes out of the website, but keep their pictures
         run: find blogs/posts -name '*.md' -delete
 

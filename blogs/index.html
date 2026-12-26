@@ -43,13 +43,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&amp;family=Google+Sans+Code:wght@400;600&amp;family=Zen+Maru+Gothic:wght@900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <!-- What the moon and little Frobbly change. .github/cloudflare.md tells how it is remembered. -->
+  <link rel="stylesheet" href="../choice/night.css">
+  <link rel="stylesheet" href="../choice/motion.css">
 </head>
 <body>
-  <!-- Remembering the two buttons without JavaScript: the choice travels in the address.
-       #~m = animations switched, #~n = night switched, #~mn = both. Every link inside the
-       site is written four times, one per choice, and style.css shows the one that fits.
-       A plain link still works; the next page just starts fresh. -->
-  <span hidden id="~"></span><span hidden id="~m"></span><span hidden id="~n"></span><span hidden id="~mn"></span>
   <!-- Pond drawings, reused below with <use> -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="pad" viewBox="-110 -75 220 150" overflow="visible">
@@ -130,25 +128,25 @@
   <!-- Fireflies, out only at night -->
   <div class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <a class="skip k0" href="#main">Skip to content</a><a class="skip km" href="#main~m">Skip to content</a><a class="skip kn" href="#main~n">Skip to content</a><a class="skip kmn" href="#main~mn">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="brand">
       <svg viewBox="-33 26 876 876" aria-hidden="true"><image href="../images/frobbly-lilypad.svg" x="-33" y="26" width="876" height="876"/><use class="lid" href="#lid-far"/><use class="lid" href="#lid-near"/></svg>
       Frobbly Foundation
-      <a class="k0" href="../" aria-label="Frobbly Foundation, home"></a><a class="km" href="../#~m" aria-label="Frobbly Foundation, home"></a><a class="kn" href="../#~n" aria-label="Frobbly Foundation, home"></a><a class="kmn" href="../#~mn" aria-label="Frobbly Foundation, home"></a>
+      <a href="../" aria-label="Frobbly Foundation, home"></a>
     </div>
     <nav class="tabs" aria-label="Primary">
-      <a class="k0" href="../">Home</a><a class="km" href="../#~m">Home</a><a class="kn" href="../#~n">Home</a><a class="kmn" href="../#~mn">Home</a>
-      <a class="k0" href="../blogs/" aria-current="page">Blog</a><a class="km" href="../blogs/#~m" aria-current="page">Blog</a><a class="kn" href="../blogs/#~n" aria-current="page">Blog</a><a class="kmn" href="../blogs/#~mn" aria-current="page">Blog</a>
-      <a class="k0" href="../about.html">About</a><a class="km" href="../about.html#~m">About</a><a class="kn" href="../about.html#~n">About</a><a class="kmn" href="../about.html#~mn">About</a>
-      <a class="k0" href="../softwares.html">Softwares</a><a class="km" href="../softwares.html#~m">Softwares</a><a class="kn" href="../softwares.html#~n">Softwares</a><a class="kmn" href="../softwares.html#~mn">Softwares</a>
-      <a class="k0" href="../researches.html">Researches</a><a class="km" href="../researches.html#~m">Researches</a><a class="kn" href="../researches.html#~n">Researches</a><a class="kmn" href="../researches.html#~mn">Researches</a>
+      <a href="../">Home</a>
+      <a href="../blogs/" aria-current="page">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../softwares.html">Softwares</a>
+      <a href="../researches.html">Researches</a>
     </nav>
-    <div class="night" title="Day / night"><a class="k0" href="#~n"><span class="to-night">Night mode</span><span class="to-day">Day mode</span></a><a class="km" href="#~mn"><span class="to-night">Night mode</span><span class="to-day">Day mode</span></a><a class="kn" href="#~"><span class="to-night">Night mode</span><span class="to-day">Day mode</span></a><a class="kmn" href="#~m"><span class="to-night">Night mode</span><span class="to-day">Day mode</span></a>
+    <div class="night" title="Day / night"><input class="press even" type="radio" name="night" aria-labelledby="night-now" autocomplete="off" checked><input class="press odd" type="radio" name="night" aria-labelledby="night-now" autocomplete="off"><input class="press even" type="radio" name="night" aria-labelledby="night-now" autocomplete="off"><input class="press odd" type="radio" name="night" aria-labelledby="night-now" autocomplete="off"><input class="press even" type="radio" name="night" aria-labelledby="night-now" autocomplete="off"><input class="press odd" type="radio" name="night" aria-labelledby="night-now" autocomplete="off"><input class="press even" type="radio" name="night" aria-labelledby="night-now" autocomplete="off"><input class="press odd" type="radio" name="night" aria-labelledby="night-now" autocomplete="off"><input class="press even" type="radio" name="night" aria-labelledby="night-now" autocomplete="off"><input class="press odd" type="radio" name="night" aria-labelledby="night-now" autocomplete="off"><span class="now" id="night-now"><span class="to-night">Night mode</span><span class="to-day">Day mode</span></span>
       <svg viewBox="0 0 32 32" aria-hidden="true"><path class="crescent" d="M20.500 4.500A12 12 0 1 0 28 20.500A10 10 0 0 1 20.500 4.500Z"/><g class="sun"><circle cx="16" cy="16" r="6.500"/><path d="M16 2.500V5.500M16 26.500V29.500M2.500 16H5.500M26.500 16H29.500M6.500 6.500L8.600 8.600M23.400 23.400L25.500 25.500M6.500 25.500L8.600 23.400M23.400 8.600L25.500 6.500"/></g></svg></div>
   </header>
 
-  <main id="main"><span class="at" id="main~m"></span><span class="at" id="main~n"></span><span class="at" id="main~mn"></span>
+  <main id="main">
     <div class="page-head">
       <div>
         <!-- heading:start -->
@@ -168,7 +166,7 @@
     <!-- These posts come from the Markdown notes in blogs/posts. Edit those and push; GitHub does the rest. -->
     <!-- content:start -->
     <ul class="posts">
-      <li><time datetime="2026-12-09">2026-12-09</time><a class="k0" href="why-frobbly.html">Why frobbly.org Exists</a><a class="km" href="why-frobbly.html#~m">Why frobbly.org Exists</a><a class="kn" href="why-frobbly.html#~n">Why frobbly.org Exists</a><a class="kmn" href="why-frobbly.html#~mn">Why frobbly.org Exists</a><p>I started frobbly.org in honor of my dear friend, Francis Nathanael, who passed away last July 02, 2026. When someone close to you leaves too soon, you look for ways to…</p></li>
+      <li><time datetime="2026-12-09">2026-12-09</time><a href="why-frobbly.html">Why frobbly.org Exists</a><p>I started frobbly.org in honor of my dear friend, Francis Nathanael, who passed away last July 02, 2026. When someone close to you leaves too soon, you look for ways to…</p></li>
     </ul>
     <!-- content:end -->
   </main>
@@ -176,7 +174,7 @@
   <div class="scrollbar" aria-hidden="true"><i></i></div>
 
   <!-- Little Frobbly in the corner: click him to play or reduce the animations -->
-  <div class="motion"><svg viewBox="-85 -75 170 145" aria-hidden="true"><use href="#frog-body" x="-85" y="-75" width="170" height="145"/><g class="blink"><use href="#frog-eyes" x="-85" y="-75" width="170" height="145"/></g></svg><a class="k0" href="#~m"><span class="say"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></a><a class="km" href="#~"><span class="say"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></a><a class="kn" href="#~mn"><span class="say"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></a><a class="kmn" href="#~n"><span class="say"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></a></div>
+  <div class="motion"><svg viewBox="-85 -75 170 145" aria-hidden="true"><use href="#frog-body" x="-85" y="-75" width="170" height="145"/><g class="blink"><use href="#frog-eyes" x="-85" y="-75" width="170" height="145"/></g></svg><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off" checked><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><span class="say" id="motion-now"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></div>
 
   <footer class="deep">
     <svg class="swell" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V34C180 4 330 10 520 34S880 66 1060 40S1330 8 1440 26V70Z" fill="#12324a"/></svg>

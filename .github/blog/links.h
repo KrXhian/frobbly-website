@@ -8,7 +8,7 @@
 
 #include "posts.h"
 
-/* A link inside this site, written once for each night and animation choice. */
+/* A link to another page of this site. */
 void add_link(Buf *b, const char *href, const char *words);
 
 /* folder is "" from inside blogs/, where the posts link to each other. */

@@ -11,16 +11,9 @@
 
 int in_link;
 
-/* The night and animation buttons are remembered in the address, so each link
-   inside the site is written once per choice. style.css shows the right one. */
-static const char *const choices[4][2] = {{"k0", ""}, {"km", "~m"}, {"kn", "~n"}, {"kmn", "~mn"}};
-
 void add_link(Buf *b, const char *href, const char *words)
 {
-    int i;
-    for (i = 0; i < 4; i++)
-        addall(b, "<a class=\"", choices[i][0], "\" href=\"", href, i ? "#" : "", choices[i][1],
-               "\">", words, "</a>", (char *)NULL);
+    addall(b, "<a href=\"", href, "\">", words, "</a>", (char *)NULL);
 }
 
 void add_post_link(Buf *b, const char *folder, const Post *p, const char *words)

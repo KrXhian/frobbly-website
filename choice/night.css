@@ -1,0 +1,113 @@
+/* Night. The site follows the visitor's device: light by day, dark by night, and the
+   moon flips it. The two lists below are the same; change them together.
+
+   The site can't remember a press by itself, so Cloudflare does (.github/cloudflare.md).
+   Visitors who pressed the button get night-flipped.css in place of this file. GitHub makes
+   it by swapping two pairs of words here: odd with even, and flipped with normal. */
+
+@media not (prefers-color-scheme: dark) {
+  :root:has(.night .odd:checked) {
+    color-scheme: dark;
+    --water: #14435c;
+    --water-shade: #3a8298;
+    --bank: #2c5446;
+    --bank-edge: #1d3f37;
+    --pad: #5f9a6c;
+    --paper: #0f2538;
+    --paper-line: #2c485e;
+    --paper-hover: #17344b;
+    --tab-hover: rgb(15 37 56 / .5);
+    --code: #1f4058;
+    --ink: #f1f4e6;
+    --ink-soft: #b4c8d2;
+    --link: #86dbe2;
+    --switch: #56758a;
+    --switch-on: #1c8398;
+    --middle: #0e3049;
+    --deep: #071726;
+    --light: .13;
+    --light-soft: .08;
+    --koi-light: .8;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 18px 44px -10px rgb(0 0 0 / .55);
+    --pad-top: #3d7a5a;
+    --pad-side: #214b3f;
+    --pad-vein: #63a07a;
+    --pad-shadow: #08293c;
+    --petal: #d3def2;
+    --petal-under: #96abcb;
+    --fish: #4f9db0;
+    --frog: #2c7bd6;
+    --frog-feet: #194f9b;
+    --frog-belly: #a5dbe0;
+    --frog-cheek: #e795b4;
+    --frog-shadow: #12372e;
+    --duck-body: #e3ba58;
+    --duck-wing: #c99a3c;
+    --art: brightness(.8) saturate(.92);
+    --eyes-open: none;
+    --eyes-shut: inline;
+    --blink: none;
+    --breath: 5.5s;
+    --day-only: none;
+    --night-only: inline;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(.night .odd:checked)) {
+    color-scheme: dark;
+    --water: #14435c;
+    --water-shade: #3a8298;
+    --bank: #2c5446;
+    --bank-edge: #1d3f37;
+    --pad: #5f9a6c;
+    --paper: #0f2538;
+    --paper-line: #2c485e;
+    --paper-hover: #17344b;
+    --tab-hover: rgb(15 37 56 / .5);
+    --code: #1f4058;
+    --ink: #f1f4e6;
+    --ink-soft: #b4c8d2;
+    --link: #86dbe2;
+    --switch: #56758a;
+    --switch-on: #1c8398;
+    --middle: #0e3049;
+    --deep: #071726;
+    --light: .13;
+    --light-soft: .08;
+    --koi-light: .8;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 18px 44px -10px rgb(0 0 0 / .55);
+    --pad-top: #3d7a5a;
+    --pad-side: #214b3f;
+    --pad-vein: #63a07a;
+    --pad-shadow: #08293c;
+    --petal: #d3def2;
+    --petal-under: #96abcb;
+    --fish: #4f9db0;
+    --frog: #2c7bd6;
+    --frog-feet: #194f9b;
+    --frog-belly: #a5dbe0;
+    --frog-cheek: #e795b4;
+    --frog-shadow: #12372e;
+    --duck-body: #e3ba58;
+    --duck-wing: #c99a3c;
+    --art: brightness(.8) saturate(.92);
+    --eyes-open: none;
+    --eyes-shut: inline;
+    --blink: none;
+    --breath: 5.5s;
+    --day-only: none;
+    --night-only: inline;
+  }
+}
+
+/* Each press loads one of these empty pictures, and Cloudflare sends the cookie with it. */
+.night:has(.press:nth-of-type(2):checked) { background-image: url(night-flipped.svg?1); }
+.night:has(.press:nth-of-type(3):checked) { background-image: url(night-normal.svg?2); }
+.night:has(.press:nth-of-type(4):checked) { background-image: url(night-flipped.svg?3); }
+.night:has(.press:nth-of-type(5):checked) { background-image: url(night-normal.svg?4); }
+.night:has(.press:nth-of-type(6):checked) { background-image: url(night-flipped.svg?5); }
+.night:has(.press:nth-of-type(7):checked) { background-image: url(night-normal.svg?6); }
+.night:has(.press:nth-of-type(8):checked) { background-image: url(night-flipped.svg?7); }
+.night:has(.press:nth-of-type(9):checked) { background-image: url(night-normal.svg?8); }
+.night:has(.press:nth-of-type(10):checked) { background-image: url(night-flipped.svg?9); }

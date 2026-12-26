@@ -79,105 +79,7 @@
   --caustics: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='.0075 .0125' numOctaves='1' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -14 0 0 0 1'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23c)'/%3E%3C/svg%3E");
 }
 
-/* ---------- Night ----------
-   The site follows the visitor's device: light by day, dark by night. The moon
-   button flips it. The two lists below are the same; change them together. */
-
-@media not (prefers-color-scheme: dark) {
-  :root:has(:target:is([id$="~n"], [id$="~mn"])) {
-    color-scheme: dark;
-    --water: #14435c;
-    --water-shade: #3a8298;
-    --bank: #2c5446;
-    --bank-edge: #1d3f37;
-    --pad: #5f9a6c;
-    --paper: #0f2538;
-    --paper-line: #2c485e;
-    --paper-hover: #17344b;
-    --tab-hover: rgb(15 37 56 / .5);
-    --code: #1f4058;
-    --ink: #f1f4e6;
-    --ink-soft: #b4c8d2;
-    --link: #86dbe2;
-    --switch: #56758a;
-    --switch-on: #1c8398;
-    --middle: #0e3049;
-    --deep: #071726;
-    --light: .13;
-    --light-soft: .08;
-    --koi-light: .8;
-    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 18px 44px -10px rgb(0 0 0 / .55);
-    --pad-top: #3d7a5a;
-    --pad-side: #214b3f;
-    --pad-vein: #63a07a;
-    --pad-shadow: #08293c;
-    --petal: #d3def2;
-    --petal-under: #96abcb;
-    --fish: #4f9db0;
-    --frog: #2c7bd6;
-    --frog-feet: #194f9b;
-    --frog-belly: #a5dbe0;
-    --frog-cheek: #e795b4;
-    --frog-shadow: #12372e;
-    --duck-body: #e3ba58;
-    --duck-wing: #c99a3c;
-    --art: brightness(.8) saturate(.92);
-    --eyes-open: none;
-    --eyes-shut: inline;
-    --blink: none;
-    --breath: 5.5s;
-    --day-only: none;
-    --night-only: inline;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(:target:is([id$="~n"], [id$="~mn"]))) {
-    color-scheme: dark;
-    --water: #14435c;
-    --water-shade: #3a8298;
-    --bank: #2c5446;
-    --bank-edge: #1d3f37;
-    --pad: #5f9a6c;
-    --paper: #0f2538;
-    --paper-line: #2c485e;
-    --paper-hover: #17344b;
-    --tab-hover: rgb(15 37 56 / .5);
-    --code: #1f4058;
-    --ink: #f1f4e6;
-    --ink-soft: #b4c8d2;
-    --link: #86dbe2;
-    --switch: #56758a;
-    --switch-on: #1c8398;
-    --middle: #0e3049;
-    --deep: #071726;
-    --light: .13;
-    --light-soft: .08;
-    --koi-light: .8;
-    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 18px 44px -10px rgb(0 0 0 / .55);
-    --pad-top: #3d7a5a;
-    --pad-side: #214b3f;
-    --pad-vein: #63a07a;
-    --pad-shadow: #08293c;
-    --petal: #d3def2;
-    --petal-under: #96abcb;
-    --fish: #4f9db0;
-    --frog: #2c7bd6;
-    --frog-feet: #194f9b;
-    --frog-belly: #a5dbe0;
-    --frog-cheek: #e795b4;
-    --frog-shadow: #12372e;
-    --duck-body: #e3ba58;
-    --duck-wing: #c99a3c;
-    --art: brightness(.8) saturate(.92);
-    --eyes-open: none;
-    --eyes-shut: inline;
-    --blink: none;
-    --breath: 5.5s;
-    --day-only: none;
-    --night-only: inline;
-  }
-}
+/* Night, with its own colors, is in choice/night.css. */
 
 /* Registering these lets dusk fall gradually instead of all at once. */
 @property --water { syntax: "<color>"; inherits: true; initial-value: #84cfd3; }
@@ -557,32 +459,18 @@ main:has(.post) h1 { font-size: clamp(2.1rem, 1.3rem + 2.7vw, 3.3rem); }
 .sign { display: flex; align-items: center; gap: 1rem; }
 .sign img { flex: none; }
 
-/* ---------- Remembering the two buttons ----------
-   There is no JavaScript to remember a click, so the address does it:
-   #~m means the animations are switched, #~n the night, #~mn both.
-   Each link inside the site comes in four versions. Only the one that
-   carries the present choice is shown. */
-
-body:not(:has(:target[id$="~m"])) .km,
-body:not(:has(:target[id$="~n"])) .kn,
-body:not(:has(:target[id$="~mn"])) .kmn,
-body:has(:target:is([id$="~m"], [id$="~n"], [id$="~mn"])) .k0 { display: none !important; }
-
-/* Where the links to a part of a page land, one spot per choice. */
-.at { position: absolute; top: 0; left: 0; }
 main { position: relative; }
 
 /* ---------- Movement ----------
    Calm mode keeps Frobbly blinking and the light softly fading, and pauses the rest.
    It is on when the visitor's device asks for less motion, or when they press the
-   button. On such a device the button does the opposite: it plays everything. */
+   button (choice/motion.css). On such a device the button does the opposite: it
+   plays everything. */
 
 :root { --play: running; --calm: 0; --grass: 1; --floor: 163px; }
-body:has(:target:is([id$="~m"], [id$="~mn"])) { --play: paused; --calm: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --play: paused; --calm: 1; }
-  body:has(:target:is([id$="~m"], [id$="~mn"])) { --play: running; --calm: 0; }
 }
 
 .bob, .ring, .blink, .hop, .twirl, .pulse { transform-box: fill-box; transform-origin: center; }
@@ -796,14 +684,19 @@ body:has(:target:is([id$="~m"], [id$="~mn"])) { --play: paused; --calm: 1; }
 .site-header .tabs { margin-left: auto; }
 .night:hover { background: var(--tab-hover); }
 .night:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
-.night a { position: absolute; inset: 0; border-radius: 50%; outline: none; }
-.night span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.night .now { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .night svg { width: 26px; height: 26px; pointer-events: none; }
 .night .crescent { display: var(--day-only); fill: currentColor; }
 .night .sun { display: var(--night-only); fill: #ffd863; stroke: #ffd863; stroke-width: 2.6; stroke-linecap: round; }
 
 .night .to-night { display: var(--day-only); }
 .night .to-day { display: var(--night-only); }
+
+/* The moon and little Frobbly are each ten invisible buttons on top of each other.
+   Only the next one can be pressed, so every press is a new one, never a repeat. */
+.press { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; cursor: pointer; }
+.press:checked + .press,
+:is(.night, .motion):has(.press:nth-of-type(10):checked) .press:first-of-type { pointer-events: auto; }
 
 /* Fireflies: "wander" moves them and stops in calm mode; "glow" only fades. */
 .fireflies { display: var(--night-only); position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -1078,7 +971,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--link) var(--water); }
 .motion:hover { transform: scale(1.06); }
 .motion:active { transform: scale(.94); }
 .motion:has(:focus-visible) { outline: 3px solid var(--duck); outline-offset: 3px; }
-.motion a { position: absolute; inset: 0; border-radius: 50%; color: inherit; text-decoration: none; outline: none; }
 .motion svg { width: 44px; height: auto; pointer-events: none; }
 
 
@@ -1114,26 +1006,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--link) var(--water); }
 .to-rest { display: var(--to-rest); }
 .motion:hover .say, .motion:has(:focus-visible) .say { opacity: 1; }
 @keyframes say { 0%, 90% { opacity: 1; } }
-
-body:has(:target:is([id$="~m"], [id$="~mn"])) .motion {
-  --eyes-open: none;
-  --eyes-shut: inline;
-  --blink: none;
-  --to-play: inline;
-  --to-rest: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body:has(:target:is([id$="~m"], [id$="~mn"])) .motion { --eyes-open: inline; --eyes-shut: none; --blink: blink; --to-play: none; --to-rest: inline; }
-  body:not(:has(:target:is([id$="~m"], [id$="~mn"]))) .motion {
-    --eyes-open: none;
-    --eyes-shut: inline;
-    --blink: none;
-    --to-play: inline;
-    --to-rest: none;
-  }
-  body:not(:has(:target:is([id$="~m"], [id$="~mn"]))) .say { animation: say 7s; }
-}
 
 @media (forced-colors: active) {
   .scrollbar i::before { background: CanvasText; }

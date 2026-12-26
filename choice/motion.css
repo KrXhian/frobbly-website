@@ -1,0 +1,42 @@
+/* Movement. Little Frobbly in the corner switches between playing and calm.
+
+   The site can't remember a press by itself, so Cloudflare does (.github/cloudflare.md).
+   Visitors who pressed the button get motion-flipped.css in place of this file. GitHub makes
+   it by swapping two pairs of words here: odd with even, and flipped with normal. */
+
+body:has(.motion .odd:checked) { --play: paused; --calm: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.motion .odd:checked) { --play: running; --calm: 0; }
+}
+
+body:has(.motion .odd:checked) .motion {
+  --eyes-open: none;
+  --eyes-shut: inline;
+  --blink: none;
+  --to-play: inline;
+  --to-rest: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.motion .odd:checked) .motion { --eyes-open: inline; --eyes-shut: none; --blink: blink; --to-play: none; --to-rest: inline; }
+  body:not(:has(.motion .odd:checked)) .motion {
+    --eyes-open: none;
+    --eyes-shut: inline;
+    --blink: none;
+    --to-play: inline;
+    --to-rest: none;
+  }
+  body:not(:has(.motion .odd:checked)) .say { animation: say 7s; }
+}
+
+/* Each press loads one of these empty pictures, and Cloudflare sends the cookie with it. */
+.motion:has(.press:nth-of-type(2):checked) { background-image: url(motion-flipped.svg?1); }
+.motion:has(.press:nth-of-type(3):checked) { background-image: url(motion-normal.svg?2); }
+.motion:has(.press:nth-of-type(4):checked) { background-image: url(motion-flipped.svg?3); }
+.motion:has(.press:nth-of-type(5):checked) { background-image: url(motion-normal.svg?4); }
+.motion:has(.press:nth-of-type(6):checked) { background-image: url(motion-flipped.svg?5); }
+.motion:has(.press:nth-of-type(7):checked) { background-image: url(motion-normal.svg?6); }
+.motion:has(.press:nth-of-type(8):checked) { background-image: url(motion-flipped.svg?7); }
+.motion:has(.press:nth-of-type(9):checked) { background-image: url(motion-normal.svg?8); }
+.motion:has(.press:nth-of-type(10):checked) { background-image: url(motion-flipped.svg?9); }

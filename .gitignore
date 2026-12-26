@@ -3,3 +3,5 @@
 # GitHub makes the blog's other pages from the notes in blogs/posts.
 /blogs/*.html
 !/blogs/index.html
+# GitHub makes these from choice/night.css and choice/motion.css.
+/choice/*-flipped.css

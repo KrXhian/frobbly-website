@@ -15,9 +15,6 @@ char *plain(Str html, size_t max)
     while (html.len) {
         size_t n = 1;
         if (html.s[0] == '<') {
-            /* links inside the site are written four times; one is enough */
-            if (starts(html, "<a class=\"k") && !starts(html, "<a class=\"k0\""))
-                while (html.len && !starts(html, "</a>")) html = part(html, 1, html.len);
             n = find(html, 0, '>') + 1;
             if (!starts(html, "<br>")) { html = part(html, n < html.len ? n : html.len, html.len); continue; }
         }
