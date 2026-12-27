@@ -87,6 +87,33 @@ static void add_with_year(Buf *b, const char *s)
     adds(b, s);
 }
 
+/* The season files mix each color with its night one. Safari before 16.2 can't, and paints
+   it black, so this writes the same color as plain rgb(). */
+static char *plain_colors(const char *path, const char *s)
+{
+    Buf b = {0};
+    const char *mix;
+    while ((mix = strstr(s, "color-mix(")) != NULL) {
+        unsigned day[3], night[3];
+        double amount;
+        int i, length = 0;
+        sscanf(mix, "color-mix(in srgb, #%2x%2x%2x, #%2x%2x%2x calc(var(--dusk) * %lf))%n",
+               &day[0], &day[1], &day[2], &night[0], &night[1], &night[2], &amount, &length);
+        if (!length) fail(path, "Write colors like color-mix(in srgb, #ffcf3f, #7a6a5a calc(var(--dusk) * .5))");
+        add(&b, s, (size_t)(mix - s));
+        for (i = 0; i < 3; i++) {
+            char part[80];
+            snprintf(part, sizeof part, "%scalc(%.2f%% + %.4f * var(--dusk))", i ? " " : "rgb(",
+                     day[i] / 2.55, ((double)night[i] - day[i]) / 255 * amount);
+            adds(&b, part);
+        }
+        adds(&b, ")");
+        s = mix + length;
+    }
+    adds(&b, s);
+    return b.s;
+}
+
 /* Copies a page, with the season's parts in place of its own. Parts can hold parts. */
 static void dress(Buf *b, const char *path, const char *page, const char *file, const char *season)
 {
@@ -161,7 +188,7 @@ int main(int argc, char **argv)
     int i;
 
     addall(&file, FOLDER, name ? name : "", ".html", NULL);
-    if (name) season = read_file(file.s);
+    if (name) season = plain_colors(file.s, read_file(file.s));
 
     /* Dress every page before writing any, so a mistake never leaves the site half done. */
     for (i = 1; i < argc; i++) {

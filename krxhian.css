@@ -29,17 +29,19 @@
 
 /* ---------- Favorites: a band of light water across the pond ---------- */
 
-.likes, .cast { --band: color-mix(in oklab, var(--color), #0d2a40 var(--dusk)); background: var(--band); }
+/* The likes write their colors as rgb(): Safari before 16.2 can't mix colors and paints them black. */
+.likes { --band: rgb(calc(64.31% - .6201 * var(--dusk)) calc(88.63% - .7533 * var(--dusk)) calc(85.49% - .6211 * var(--dusk))); }
+.cast { --band: color-mix(in oklab, var(--color), #0d2a40 var(--dusk)); }
+.likes, .cast { background: var(--band); }
 .wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(38px, 6vw, 86px); fill: var(--band); pointer-events: none; }
 .wave.under { top: calc(100% - 1px); bottom: auto; scale: 1 -1; }
-.wave .grass { fill: color-mix(in oklab, #c6e58f, #0d2a40 var(--dusk)); }
-.wave .sky { fill: color-mix(in oklab, #8ccbf8, #0d2a40 var(--dusk)); }
+.wave .grass { fill: rgb(calc(77.65% - .7589 * var(--dusk)) calc(89.8% - .7603 * var(--dusk)) calc(56.08% - .2898 * var(--dusk))); }
+.wave .sky { fill: rgb(calc(54.9% - .5188 * var(--dusk)) calc(79.61% - .6592 * var(--dusk)) calc(97.25% - .7503 * var(--dusk))); }
 
 /* The likes run past both sides by half the scroll bar. This cuts them at the window. */
 html { overflow-x: clip; }
 
 .likes {
-  --color: #a4e2da;
   position: relative;
   display: grid;
   grid-template-columns: 1.35fr 1fr 1fr 1.25fr;
