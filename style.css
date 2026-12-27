@@ -107,7 +107,7 @@ body {
 .water {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   overflow: clip;
   background: linear-gradient(to bottom, var(--water) calc(100% - 25rem), var(--middle) calc(100% - 14rem), var(--deep));
 }
@@ -132,6 +132,22 @@ body {
   opacity: var(--light-soft);
   animation: shimmer 46s steps(138) infinite alternate-reverse, glimmer 5s steps(15) infinite alternate;
   animation-play-state: var(--play), running;
+}
+
+/* Calm water behind words that sit right on the pond, so the light doesn't run
+   through the letters. A soft shadow in the water's own color, above the water and
+   the fish but under the grass. It never moves, so it is painted once. */
+:is(.hero, .page-head, .who) > :first-child { position: relative; }
+
+:is(.hero, .page-head, .who) > :first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--water);
+  box-shadow: 0 0 60px 45px var(--water);
+  opacity: .8;
+  pointer-events: none;
 }
 
 /* Koi under the surface: bigger and darker the deeper they are. */
