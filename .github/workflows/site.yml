@@ -23,7 +23,7 @@
 #   date: 2026-12-24
 #   ---
 #
-# "My Post.md" gets its own page at frobbly.org/blogs/my-post.html, so renaming a
+# "My Post.md" gets its own page at frobbly.org/blogs/my-post, so renaming a
 # note breaks links people already shared.
 #
 # "draft: true" there, or a name that starts with _, keeps a note off the blog.

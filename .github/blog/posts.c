@@ -154,7 +154,8 @@ static int read_post(const char *path, Post *post)
 
     post->slug = slug_of(note_name(str(path)));
     if (!*post->slug) fail(path, "The file name needs at least one letter or number (a-z, 0-9).");
-    if (strcmp(post->slug, "index") == 0 || (strncmp(post->slug, "page-", 5) == 0 && !post->slug[5 + strspn(post->slug + 5, "0123456789")]))
+    if (strcmp(post->slug, "index") == 0 || strcmp(post->slug, "posts") == 0
+        || (strncmp(post->slug, "page-", 5) == 0 && !post->slug[5 + strspn(post->slug + 5, "0123456789")]))
         fail(path, "The blog needs the name '%s' for its own pages. Rename this file.", post->slug);
     post->path = path;
     post->title = title.s;

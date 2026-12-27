@@ -44,12 +44,13 @@ Page home_page(void)
     return page;
 }
 
-/* Every blog page is the Blog page with its own name, heading and content. */
-static Page make_page(const char *blog, const char *file, const char *kind, const char *title,
+/* Every blog page is the Blog page with its own name, heading and content.
+   The name is also its address: "my-post" for the file my-post.html. */
+static Page make_page(const char *blog, const char *name, const char *kind, const char *title,
                       const char *about, const Buf *heading, const Buf *content)
 {
     static const char here[] = "aria-current=\"page\"";
-    int first = strcmp(file, "index.html") == 0;
+    int first = strcmp(name, "index") == 0;
     Buf info = {0}, path = {0}, html = {0};
     const char *p, *next;
     Page page;
@@ -59,7 +60,7 @@ static Page make_page(const char *blog, const char *file, const char *kind, cons
            "  <meta property=\"og:type\" content=\"", kind, "\">\n"
            "  <meta property=\"og:title\" content=\"", title, "\">\n"
            "  <meta property=\"og:description\" content=\"", about, "\">\n"
-           "  <meta property=\"og:url\" content=\"" SITE BLOG, first ? "" : file, "\">\n", (char *)NULL);
+           "  <meta property=\"og:url\" content=\"" SITE BLOG, first ? "" : name, "\">\n", (char *)NULL);
     html = fill(blog, "page-info", &info, BLOG_PAGE);
     html = fill(html.s, "heading", heading, BLOG_PAGE);
     html = fill(html.s, "content", content, BLOG_PAGE);
@@ -72,26 +73,26 @@ static Page make_page(const char *blog, const char *file, const char *kind, cons
         adds(&lit, p);
         html = lit;
     }
-    addall(&path, BLOG, file, (char *)NULL);
+    addall(&path, BLOG, name, ".html", (char *)NULL);
     page.path = path.s;
     page.html = html;
     return page;
 }
 
-/* index.html, page-2.html, page-3.html and so on */
-static char *list_file(int number)
+/* index, page-2, page-3 and so on */
+static char *list_name(int number)
 {
     char name[32];
     Buf b = {0};
-    sprintf(name, "page-%d.html", number);
-    adds(&b, number == 1 ? "index.html" : name);
+    sprintf(name, "page-%d", number);
+    adds(&b, number == 1 ? "index" : name);
     return b.s;
 }
 
 /* The Blog page is the folder's own page, so its address needs no file name. */
 static const char *list_link(int number)
 {
-    return number == 1 ? "./" : list_file(number);
+    return number == 1 ? "./" : list_name(number);
 }
 
 Page list_page(const char *blog, int number, int pages)
@@ -123,14 +124,13 @@ Page list_page(const char *blog, int number, int pages)
         if (number < pages) add_link(&list, list_link(number + 1), "Older posts");
         adds(&list, "</div>\n    </nav>\n");
     }
-    return make_page(blog, list_file(number), "website", title.s, about, &heading, &list);
+    return make_page(blog, list_name(number), "website", title.s, about, &heading, &list);
 }
 
 Page post_page(const char *blog, int i)
 {
     const Post *p = &posts[i];
-    Buf file = {0}, heading = {0}, content = {0};
-    addall(&file, p->slug, ".html", (char *)NULL);
+    Buf heading = {0}, content = {0};
     addall(&heading, "        <h1>", p->title, "</h1>\n"
            "        <p class=\"byline\"><time datetime=\"", p->day, "\">", p->day, "</time>, " AUTHOR "</p>\n", (char *)NULL);
     addall(&content, "    <article class=\"sheet post\">\n"
@@ -144,6 +144,6 @@ Page post_page(const char *blog, int i)
     adds(&content, "</div>\n      <div>");
     if (i + 1 < post_count) { adds(&content, "<span>Older</span> "); add_post_link(&content, "", p + 1, p[1].title); }
     adds(&content, "</div>\n    </nav>\n");
-    return make_page(blog, file.s, "article", plain(str(p->title), 1000),
+    return make_page(blog, p->slug, "article", plain(str(p->title), 1000),
                      *p->summary ? p->summary : "A post from the Frobbly Foundation.", &heading, &content);
 }

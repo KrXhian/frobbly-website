@@ -20,7 +20,7 @@ void add_link(Buf *b, const char *href, const char *words)
 void add_post_link(Buf *b, const char *folder, const Post *p, const char *words)
 {
     Buf href = {0};
-    addall(&href, folder, p->slug, ".html", (char *)NULL);
+    addall(&href, folder, p->slug, (char *)NULL); /* GitHub finds the .html file by itself */
     add_link(b, href.s, words);
 }
 
