@@ -35,6 +35,9 @@
 .wave .grass { fill: color-mix(in oklab, #c6e58f, #0d2a40 var(--dusk)); }
 .wave .sky { fill: color-mix(in oklab, #8ccbf8, #0d2a40 var(--dusk)); }
 
+/* The likes run past both sides by half the scroll bar. This cuts them at the window. */
+html { overflow-x: clip; }
+
 .likes {
   --color: #a4e2da;
   position: relative;

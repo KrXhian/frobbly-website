@@ -1,0 +1,44 @@
+<!-- Copyright 2026 Frobbly Foundation, SPDX-License-Identifier: Apache-2.0 -->
+
+<!-- Halloween: a witch hat, carved pumpkins that glow at night, and a duck that says Boo. -->
+
+<!-- season:style -->
+<style>
+  /* --dusk is 0% by day and 66% at night, so every color darkens by itself. */
+  body {
+    --petal: color-mix(in srgb, #c9a6f2, #54458f calc(var(--dusk) * .55));
+    --petal-under: color-mix(in srgb, #9168c9, #3a2d70 calc(var(--dusk) * .6));
+    --pumpkin: color-mix(in srgb, #f58a2c, #6a2f4a calc(var(--dusk) * .3));
+    --pumpkin-dark: color-mix(in srgb, #dc6d1a, #50264a calc(var(--dusk) * .35));
+    --stem: color-mix(in srgb, #5d7f35, #23483c calc(var(--dusk) * .6));
+    --hat: color-mix(in srgb, #3a2d5c, #1c1a40 calc(var(--dusk) * .5));
+    --hat-band: color-mix(in srgb, #f58a2c, #6a2f4a calc(var(--dusk) * .3));
+    --carved: color-mix(in srgb, #5a2508, #ffd24a calc(var(--dusk) * 1.5));
+  }
+  .motion svg { overflow: visible; } /* room for the hat */
+  .quack { text-anchor: middle; translate: 0 -30px; }
+  .spooky { pointer-events: none; }
+  .candle-light { display: var(--night-only); opacity: .65; }
+</style>
+<!-- /season:style -->
+
+<!-- season:drawings -->
+    <radialGradient id="pumpkin-glow"><stop offset="0" stop-color="#ffb33e" stop-opacity=".75"/><stop offset=".45" stop-color="#ff8a2a" stop-opacity=".28"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+    <g id="witch-hat"><path d="M-21 0C-13 -20 -9 -42 9 -60C15 -62 20 -57 23 -50C17 -51 14 -49 14 -44C16 -28 18 -12 21 0Z" style="fill:var(--hat)"/><path d="M-21 0C-19 -5 -17 -9 -15.500 -14Q1 -8 18 -14L21 0Q0 9 -21 0Z" style="fill:var(--hat-band)"/><ellipse cy="2" rx="38" ry="8" style="fill:var(--hat)"/><rect x="-5" y="-12" width="11" height="10" rx="2" fill="none" stroke="#ffd24a" stroke-width="2.500"/></g>
+    <g id="pumpkin"><ellipse cy="20" rx="36" ry="9" style="fill:var(--frog-shadow)" opacity=".45"/><circle class="candle-light" r="78" fill="url(#pumpkin-glow)"/><path d="M-2 -20Q-6 -32 4 -38L10 -35Q3 -30 6 -19Z" style="fill:var(--stem)"/><ellipse cx="-20" rx="17" ry="21" style="fill:var(--pumpkin-dark)"/><ellipse cx="20" rx="17" ry="21" style="fill:var(--pumpkin-dark)"/><ellipse cx="-9" cy="1" rx="16" ry="23" style="fill:var(--pumpkin)"/><ellipse cx="10" cy="1" rx="16" ry="23" style="fill:var(--pumpkin)"/><g style="fill:var(--carved)"><path d="M-18 -3L-11 -13L-5 -3ZM18 -3L11 -13L5 -3ZM-20 5Q0 13 20 5Q15 19 6 18L4 13L0 18L-7 18.500Q-16 17 -20 5Z"/></g></g>
+<!-- /season:drawings -->
+
+<!-- season:frog-hat --><use href="#witch-hat" transform="translate(37 -62) rotate(14)"/><!-- /season:frog-hat -->
+<!-- season:duck-hat --><use href="#witch-hat" transform="translate(43 -91) rotate(-12) scale(.78)"/><!-- /season:duck-hat -->
+<!-- season:quack -->Boo!<!-- /season:quack -->
+
+<!-- season:scene --><svg class="scene" viewBox="0 0 720 560" role="img" aria-label="Frobbly the blue frog in a witch hat on a lily pad beside a carved pumpkin, with a yellow duck in a small witch hat and purple flowers"><!-- /season:scene -->
+
+<!-- season:gift --><g class="spooky" transform="translate(562 358) scale(1.12)"><use href="#pumpkin"/></g><!-- /season:gift -->
+
+<!-- season:front -->
+        <g class="spooky">
+          <g class="bob" style="--t:-2s"><g transform="translate(650 100) scale(.8)"><use href="#pumpkin"/></g></g>
+          <g class="bob" style="--t:-4s"><g transform="translate(124 354) scale(.68)"><use href="#pumpkin"/></g></g>
+        </g>
+<!-- /season:front -->

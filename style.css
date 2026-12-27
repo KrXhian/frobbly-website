@@ -44,8 +44,8 @@
   --switch-on: #0b6680;
   --middle: #2f86bd;       /* halfway down the water */
   --deep: #12324a;         /* the footer */
-  --light: .42;            /* brightness of the light on the water */
-  --light-soft: .24;
+  --light: .25;            /* brightness of the light on the water */
+  --light-soft: .12;
   --koi-light: 1;
   --dusk: 0%;              /* how far wide bands of color darken */
 
@@ -123,7 +123,7 @@ body {
   content: "";
   position: absolute;
   inset: -200px;
-  background: url(images/water-light.webp) 0 0 / 800px 800px;
+  background: url(images/water-lines.webp) 0 0 / 800px 800px;
   opacity: calc(var(--light) * 1.2);
 }
 
@@ -134,20 +134,14 @@ body {
   animation-play-state: var(--play), running;
 }
 
-/* Calm water behind words that sit right on the pond, so the light doesn't run
-   through the letters. A soft shadow in the water's own color, above the water and
-   the fish but under the grass. It never moves, so it is painted once. */
-:is(.hero, .page-head, .who) > :first-child { position: relative; }
-
-:is(.hero, .page-head, .who) > :first-child::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: var(--water);
-  box-shadow: 0 0 60px 45px var(--water);
-  opacity: .8;
-  pointer-events: none;
+/* Words right on the pond sit on a paper card, so no light runs behind the letters. */
+:is(.hero, .page-head, .who) > :first-child {
+  justify-self: start;
+  position: relative;
+  z-index: 1; /* over the confetti */
+  padding: clamp(1.3rem, 3vw, 2.2rem) clamp(1.35rem, 3vw, 2.4rem);
+  background: var(--paper);
+  box-shadow: var(--shadow);
 }
 
 /* Koi under the surface: bigger and darker the deeper they are. */
@@ -275,7 +269,8 @@ main {
   padding-block: 2.5rem 1rem;
 }
 
-.hero p { max-width: 34ch; margin-top: 1.4rem; font-size: 1.22rem; line-height: 1.5; }
+.hero h1 { font-size: clamp(2.05rem, 1.4rem + 2.3vw, 3.15rem); }
+.hero p { max-width: 34ch; margin-top: 1.2rem; font-size: 1.12rem; line-height: 1.5; }
 .hero a { color: var(--ink); font-weight: 600; }
 
 /* The 404 page: Frobbly's lily pad is the zero */

@@ -1,0 +1,72 @@
+<!-- Copyright 2026 Frobbly Foundation, SPDX-License-Identifier: Apache-2.0 -->
+
+<!-- Valentine's: heart lily pads, pink flowers, a white duck, and a pink frog beside Frobbly. -->
+
+<!-- season:style -->
+<style>
+  /* Valentine's. --dusk is 0% by day and 66% at night, so every color darkens by itself. */
+  body {
+    --petal: color-mix(in srgb, #ffc2d3, #6d6aa8 calc(var(--dusk) * .5));
+    --petal-under: color-mix(in srgb, #f58fae, #5a4d8c calc(var(--dusk) * .6));
+    --bow: color-mix(in srgb, #e8336a, #4a1f55 calc(var(--dusk) * .5));
+    --bow-dark: color-mix(in srgb, #b81e50, #35153f calc(var(--dusk) * .5));
+    --heart: color-mix(in srgb, #f2416f, #8a4a90 calc(var(--dusk) * .3));
+  }
+  .pink {
+    --frog: color-mix(in srgb, #ff8fb4, #4b3a7d calc(var(--dusk) * .45));
+    --frog-feet: color-mix(in srgb, #dc5b87, #3c2a66 calc(var(--dusk) * .5));
+    --frog-belly: color-mix(in srgb, #ffe6ec, #8a7fb5 calc(var(--dusk) * .45));
+    --frog-cheek: color-mix(in srgb, #f4517f, #7a3a80 calc(var(--dusk) * .4));
+  }
+  .white {
+    --duck-body: color-mix(in srgb, #fffaf3, #6f86ab calc(var(--dusk) * .5));
+    --duck-wing: color-mix(in srgb, #ffd2dc, #6a6a9c calc(var(--dusk) * .6));
+  }
+  .poke:hover ~ g .zzz { opacity: 0; }
+  .love, .heart-still { fill: var(--heart); pointer-events: none; }
+  .heart { opacity: 0; animation: love 5.1s linear infinite; animation-delay: var(--t, 0s); animation-play-state: var(--away, var(--play)); }
+  @keyframes love {
+    from { opacity: 0; transform: translate(0, 14px) scale(.5); }
+    20% { opacity: 1; }
+    75% { opacity: 1; transform: translate(var(--x, 6px), -66px) scale(1.15); }
+    to { opacity: 0; transform: translate(var(--x, 6px), -90px) scale(.2); }
+  }
+  </style>
+<!-- /season:style -->
+
+<!-- season:pad -->
+      <path d="M0 -34C-10 -54 -32 -64 -56 -62C-88 -59 -104 -38 -100 -13C-95 20 -46 44 0 66C46 44 95 20 100 -13C104 -38 88 -59 56 -62C32 -64 10 -54 0 -34Z" transform="translate(16 26)" style="fill:var(--pad-shadow)" opacity=".35"/>
+      <path d="M0 -34C-10 -54 -32 -64 -56 -62C-88 -59 -104 -38 -100 -13C-95 20 -46 44 0 66C46 44 95 20 100 -13C104 -38 88 -59 56 -62C32 -64 10 -54 0 -34Z" transform="translate(0 7)" style="fill:var(--pad-side)"/>
+      <path d="M0 -34C-10 -54 -32 -64 -56 -62C-88 -59 -104 -38 -100 -13C-95 20 -46 44 0 66C46 44 95 20 100 -13C104 -38 88 -59 56 -62C32 -64 10 -54 0 -34Z" style="fill:var(--pad-top)"/>
+      <path d="M0 54V-18M0 -8C-14 -28 -34 -42 -58 -46M0 -8C14 -28 34 -42 58 -46M0 14C-24 -2 -52 -12 -82 -14M0 14C24 -2 52 -12 82 -14M0 36C-16 24 -36 14 -58 10M0 36C16 24 36 14 58 10" style="stroke:var(--pad-vein)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<!-- /season:pad -->
+
+<!-- season:drawings -->
+<path id="heart" d="M0 -5C-3 -13 -15 -13 -15 -3C-15 5 -5 10 0 16C5 10 15 5 15 -3C15 -13 3 -13 0 -5Z"/>
+    <g id="bow"><path d="M0 0C-8 -15 -25 -17 -27 -10C-29 -3 -29 5 -26 10C-22 16 -8 10 0 0C8 -15 25 -17 27 -10C29 -3 29 5 26 10C22 16 8 10 0 0Z" fill="var(--bow)"/><path d="M-6 -2C-12 -6 -18 -8 -22 -7M6 -2C12 -6 18 -8 22 -7" fill="none" stroke="var(--bow-dark)" stroke-width="2.5" stroke-linecap="round"/><ellipse rx="7" ry="8" fill="var(--bow-dark)"/></g>
+<!-- /season:drawings -->
+
+<!-- season:scene --><svg class="scene" viewBox="0 0 720 560" role="img" aria-label="Frobbly the blue frog on a lily pad, beside a pink frog with a bow, while a yellow duck and a white duck meet beak to beak among pink flowers"><!-- /season:scene -->
+
+<!-- season:frogs -->
+        <g class="bob tap"><g class="splash"><ellipse cx="420" cy="351" rx="210" ry="142.8"/><ellipse cx="420" cy="351" rx="210" ry="142.8"/><ellipse cx="420" cy="351" rx="210" ry="142.8"/></g><g class="dip"><use href="#pad" x="180" y="184" width="480" height="327"/><foreignObject x="180" y="184" width="480" height="327"><div><input type="radio" name="tap7" id="tap7a" class="a" autocomplete="off" hidden><input type="radio" name="tap7" id="tap7b" class="b" autocomplete="off" hidden><label for="tap7a"></label><label for="tap7b"></label></div></foreignObject>
+          <use href="#flower" x="388" y="398" width="64" height="64"/>
+          <g transform="translate(500 298) scale(1.12)"><g class="poke pink"><g class="frog"><g class="hop"><use href="#frog-body" x="-85" y="-75" width="170" height="145"/><g class="blink"><use href="#frog-eyes" x="-85" y="-75" width="170" height="145"/></g><use href="#bow" transform="translate(40 -68) rotate(16)"/></g></g><ellipse class="hit" rx="80" ry="68"/><foreignObject x="-80" y="-68" width="160" height="136"><div><label for="tap7a"></label><label for="tap7b"></label></div></foreignObject></g><g transform="translate(16 -12)"><g class="zzz"><g class="z" style="--t:-0s"><use href="#z"/></g><g class="z" style="--t:-1.2s"><use href="#z"/></g><g class="z" style="--t:-2.4s"><use href="#z"/></g><g class="z" style="--t:-3.6s"><use href="#z"/></g><g class="z" style="--t:-4.8s"><use href="#z"/></g></g></g></g>
+          <g transform="translate(340 290) scale(1.24)"><g class="poke"><g class="frog"><g class="hop"><use href="#frog-body" x="-85" y="-75" width="170" height="145"/><g class="blink"><use href="#frog-eyes" x="-85" y="-75" width="170" height="145"/></g></g></g><ellipse class="hit" rx="80" ry="68"/><foreignObject x="-80" y="-68" width="160" height="136"><div><label for="tap7a"></label><label for="tap7b"></label></div></foreignObject></g></g>
+          <g class="love"><g transform="translate(446 196)"><use class="heart" href="#heart"/><use class="heart" href="#heart" style="--t:-1.7s;--x:-10px"/><use class="heart" href="#heart" style="--t:-3.4s;--x:22px"/></g></g>
+        </g></g>
+<!-- /season:frogs -->
+
+<!-- season:ducks -->
+        <g class="paddle"><g transform="translate(-44 4)">
+        <g class="tap">          <g fill="none" stroke="#fafaee" stroke-width="3"><ellipse class="ring" cx="150" cy="170" rx="120" ry="42" style="--t:-1s"/><ellipse class="ring" cx="150" cy="170" rx="120" ry="42" style="--t:-4s"/></g>
+          <g class="splash"><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/></g><g class="startle"><use href="#duck" x="52" y="50" width="205" height="142"/></g><text class="quack" x="88" y="30">Quack!</text><foreignObject x="52" y="50" width="205" height="142"><div><input type="radio" name="tap8" id="tap8a" class="a" autocomplete="off" hidden><input type="radio" name="tap8" id="tap8b" class="b" autocomplete="off" hidden><label for="tap8a"></label><label for="tap8b"></label></div></foreignObject></g>
+        <g class="tap white"><g transform="translate(482 9) scale(-.86 .86)">          <g fill="none" stroke="#fafaee" stroke-width="3"><ellipse class="ring" cx="150" cy="170" rx="120" ry="42" style="--t:-1s"/><ellipse class="ring" cx="150" cy="170" rx="120" ry="42" style="--t:-4s"/></g>
+          <g class="splash"><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/></g><g class="startle"><use href="#duck" x="52" y="50" width="205" height="142"/></g><foreignObject x="52" y="50" width="205" height="142"><div><input type="radio" name="tap9" id="tap9a" class="a" autocomplete="off" hidden><input type="radio" name="tap9" id="tap9b" class="b" autocomplete="off" hidden><label for="tap9a"></label><label for="tap9b"></label></div></foreignObject></g><text class="quack" x="300" y="38">Mwah!</text></g>
+          <g transform="translate(259 50)"><use class="pulse heart-still" href="#heart"/></g>
+        </g></g>
+<!-- /season:ducks -->
+
+<!-- season:flower -->
+        <g class="bob tap" style="--t:-5s"><g class="splash"><ellipse cx="505" cy="52" rx="31" ry="21.1"/><ellipse cx="505" cy="52" rx="31" ry="21.1"/><ellipse cx="505" cy="52" rx="31" ry="21.1"/></g><g class="dip"><use href="#flower" x="474" y="21" width="62" height="62"/><foreignObject x="474" y="21" width="62" height="62"><div><input type="radio" name="tap5" id="tap5a" class="a" autocomplete="off" hidden><input type="radio" name="tap5" id="tap5b" class="b" autocomplete="off" hidden><label for="tap5a"></label><label for="tap5b"></label></div></foreignObject></g></g>
+<!-- /season:flower -->

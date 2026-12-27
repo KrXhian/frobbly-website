@@ -43,15 +43,19 @@
   <!-- What the moon and little Frobbly change. .github/cloudflare.md tells how it is remembered. -->
   <link rel="stylesheet" href="choice/night.css">
   <link rel="stylesheet" href="choice/motion.css">
+  <!-- A season may change the parts in season comments. .github/seasons/seasons.c tells how. -->
+  <!-- season:style --><!-- /season:style -->
 </head>
 <body>
   <!-- Pond drawings, reused below with <use> -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="pad" viewBox="-110 -75 220 150" overflow="visible">
+      <!-- season:pad -->
       <path d="M0 0L99 -8.6A100 62 0 1 1 81.9 -35.6Z" transform="translate(16 26)" style="fill:var(--pad-shadow)" opacity=".35"/>
       <path d="M0 0L99 -8.6A100 62 0 1 1 81.9 -35.6Z" transform="translate(0 7)" style="fill:var(--pad-side)"/>
       <path d="M0 0L99 -8.6A100 62 0 1 1 81.9 -35.6Z" style="fill:var(--pad-top)"/>
       <path d="M0 0L80 22M0 0L42 48M0 0L-14 55M0 0L-64 40M0 0L-88 6M0 0L-70 -34M0 0L-22 -54M0 0L34 -52" style="stroke:var(--pad-vein)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <!-- /season:pad -->
     </symbol>
     <symbol id="flower" viewBox="-40 -40 80 80" overflow="visible">
       <g transform="translate(9 14)" style="fill:var(--pad-shadow)" opacity=".28"><ellipse cy="-18" rx="12" ry="17"/><ellipse cy="18" rx="12" ry="17"/><ellipse cx="-18" rx="17" ry="12"/><ellipse cx="18" rx="17" ry="12"/></g>
@@ -85,6 +89,7 @@
       <ellipse cx="-20" cy="57" rx="15" ry="7.5" style="fill:var(--frog-feet)"/><ellipse cx="20" cy="57" rx="15" ry="7.5" style="fill:var(--frog-feet)"/>
       <ellipse cx="-48" cy="-9" rx="10" ry="6" style="fill:var(--frog-cheek)"/><ellipse cx="48" cy="-9" rx="10" ry="6" style="fill:var(--frog-cheek)"/>
       <path d="M-13 -14Q-6.500 -5 0 -13Q6.500 -5 13 -14" fill="none" stroke="#0a244a" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- season:frog-hat --><!-- /season:frog-hat -->
     </symbol>
     <symbol id="frog-eyes" viewBox="-85 -75 170 145" overflow="visible">
       <g style="display:var(--eyes-open)">
@@ -93,6 +98,7 @@
         <circle cx="-28" cy="-47" r="3.500" fill="#fff"/><circle cx="36" cy="-47" r="3.500" fill="#fff"/>
       </g>
       <path style="display:var(--eyes-shut)" d="M-50 -45Q-35 -31 -20 -45M20 -45Q35 -31 50 -45" fill="none" stroke="#0a244a" stroke-width="5" stroke-linecap="round"/>
+      <!-- season:frog-face --><!-- /season:frog-face -->
     </symbol>
     <path id="z" d="M-6 -6H6L-6 6H6" fill="none" stroke="#f3f6e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <radialGradient id="glow"><stop offset="0" stop-color="#fffbd0"/><stop offset=".16" stop-color="#f4ef7a"/><stop offset=".34" stop-color="#d8e85a" stop-opacity=".42"/><stop offset="1" stop-color="#b9e04a" stop-opacity="0"/></radialGradient>
@@ -104,7 +110,9 @@
       <path d="M-44 -10C-28 -24 6 -22 18 -8C10 10 -30 12 -44 -10Z" style="fill:var(--duck-wing)"/>
       <path d="M-63 5C-40 16 44 16 67 1C64 22 38 32 0 32C-36 32 -56 22 -63 5Z" style="fill:var(--water)" opacity=".68"/>
       <path d="M-66 5C-40 17 44 17 71 1" fill="none" stroke="#fafaee" stroke-width="3" stroke-linecap="round"/>
+      <!-- season:duck-hat --><!-- /season:duck-hat -->
     </symbol>
+    <!-- season:drawings --><!-- /season:drawings -->
   </svg>
 
   <div class="water" aria-hidden="true">
@@ -118,6 +126,7 @@
     <path d="M0 0H1440V104C1290 92 1200 140 1040 128S800 84 640 104S360 156 210 146S60 128 0 136Z" fill="#4fa9b8" opacity=".45"/>
     <path d="M0 0H1440V94C1290 82 1200 130 1040 118S800 74 640 94S360 146 210 136S60 118 0 126Z" fill="#6fa85a"/>
     <path d="M0 0H1440V84C1290 72 1200 120 1040 108S800 64 640 84S360 136 210 126S60 108 0 116Z" fill="#a9cb74"/>
+    <!-- season:bank --><!-- /season:bank -->
   </svg>
   <svg class="daisies a" viewBox="0 0 150 60" aria-hidden="true"><use href="#flower" x="4" y="14" width="26" height="26"/><use href="#flower" x="34" y="30" width="20" height="20"/><use href="#flower" x="104" y="8" width="22" height="22"/></svg>
   <svg class="daisies b" viewBox="0 0 110 40" aria-hidden="true"><use href="#flower" x="10" y="4" width="20" height="20"/><use href="#flower" x="62" y="8" width="24" height="24"/></svg>
@@ -149,7 +158,8 @@
         <h1>Software, tools and research index of the Frobbly Foundation.</h1>
         <p>We do non-profit software development. Find what we build, the engineering notes we keep, and the research we share.</p>
       </div>
-      <svg class="scene" viewBox="0 0 720 560" role="img" aria-label="Frobbly the blue frog on a lily pad, with a yellow duck paddling nearby among white flowers">
+      <!-- season:scene --><svg class="scene" viewBox="0 0 720 560" role="img" aria-label="Frobbly the blue frog on a lily pad, with a yellow duck paddling nearby among white flowers"><!-- /season:scene -->
+        <!-- season:back --><!-- /season:back -->
         <g transform="translate(95 473)"><g transform="translate(0 0)"><g transform="translate(0 0)"><g class="swim tap" style="--r:88px;--r:88px;--r:88px;--dash:82.5px"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-46.2" cy="-7.7" r="3.7"/><circle cx="-57.2" cy="6.6" r="5.1"/><circle cx="-64.9" cy="-3.3" r="2.9"/><circle cx="-71.5" cy="8.8" r="3.7"/><circle cx="-79.2" cy="-6.6" r="4.6"/><circle cx="-88" cy="2.2" r="2.9"/></g><g class="flee"><use href="#fish" x="-55" y="-18" width="110" height="36"/><foreignObject x="-55" y="-30.6" width="110" height="61.2"><div><input type="radio" name="fish1" id="fish1a" class="a" autocomplete="off" hidden><input type="radio" name="fish1" id="fish1b" class="b" autocomplete="off" hidden><label for="fish1a"></label><label for="fish1b"></label></div></foreignObject></g></g></g></g></g></g></g>
         <g transform="translate(545 55)"><g transform="translate(0 0)"><g transform="translate(0 0)"><g class="swim tap" style="--t:-9s;--r:72px;--r:72px;--r:72px;--dash:67.5px"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-37.8" cy="-6.3" r="3.1"/><circle cx="-46.8" cy="5.4" r="4.1"/><circle cx="-53.1" cy="-2.7" r="2.3"/><circle cx="-58.5" cy="7.2" r="3.1"/><circle cx="-64.8" cy="-5.4" r="3.8"/><circle cx="-72" cy="1.8" r="2.3"/></g><g class="flee"><use href="#fish" x="-45" y="-15" width="90" height="30"/><foreignObject x="-45" y="-25.5" width="90" height="51"><div><input type="radio" name="fish2" id="fish2a" class="a" autocomplete="off" hidden><input type="radio" name="fish2" id="fish2b" class="b" autocomplete="off" hidden><label for="fish2a"></label><label for="fish2b"></label></div></foreignObject></g></g></g></g></g></g></g>
         <g transform="translate(175 504)"><g transform="translate(0 0)"><g transform="translate(0 0)"><g class="swim tap" style="--t:-7s;--r:56px;--r:56px;--r:56px;--dash:52.5px"><g class="go-a"><g class="go-b"><g class="bubbles"><circle cx="-29.4" cy="-4.9" r="2.4"/><circle cx="-36.4" cy="4.2" r="3.2"/><circle cx="-41.3" cy="-2.1" r="1.8"/><circle cx="-45.5" cy="5.6" r="2.4"/><circle cx="-50.4" cy="-4.2" r="2.9"/><circle cx="-56" cy="1.4" r="1.8"/></g><g class="flee"><use href="#fish" x="-35" y="-12" width="70" height="24"/><foreignObject x="-35" y="-20.4" width="70" height="40.8"><div><input type="radio" name="fish3" id="fish3a" class="a" autocomplete="off" hidden><input type="radio" name="fish3" id="fish3b" class="b" autocomplete="off" hidden><label for="fish3a"></label><label for="fish3b"></label></div></foreignObject></g></g></g></g></g></g></g>
@@ -159,17 +169,24 @@
         <g class="bob tap" style="--t:-2s"><g class="splash"><ellipse cx="661" cy="121" rx="75" ry="51"/><ellipse cx="661" cy="121" rx="75" ry="51"/><ellipse cx="661" cy="121" rx="75" ry="51"/></g><g class="dip"><use href="#pad" x="586" y="70" width="150" height="102"/><foreignObject x="586" y="70" width="150" height="102"><div><input type="radio" name="tap1" id="tap1a" class="a" autocomplete="off" hidden><input type="radio" name="tap1" id="tap1b" class="b" autocomplete="off" hidden><label for="tap1a"></label><label for="tap1b"></label></div></foreignObject></g></g>
         <g class="bob tap" style="--t:-4s"><g class="splash"><ellipse cx="131" cy="374.5" rx="65" ry="44.2"/><ellipse cx="131" cy="374.5" rx="65" ry="44.2"/><ellipse cx="131" cy="374.5" rx="65" ry="44.2"/></g><g class="dip"><use href="#pad" x="66" y="330" width="130" height="89"/><foreignObject x="66" y="330" width="130" height="89"><div><input type="radio" name="tap2" id="tap2a" class="a" autocomplete="off" hidden><input type="radio" name="tap2" id="tap2b" class="b" autocomplete="off" hidden><label for="tap2a"></label><label for="tap2b"></label></div></foreignObject></g></g>
         <g class="bob tap" style="--t:-1s"><g class="splash"><ellipse cx="650" cy="503" rx="60" ry="40.8"/><ellipse cx="650" cy="503" rx="60" ry="40.8"/><ellipse cx="650" cy="503" rx="60" ry="40.8"/></g><g class="dip"><use href="#pad" x="590" y="462" width="120" height="82"/><foreignObject x="590" y="462" width="120" height="82"><div><input type="radio" name="tap3" id="tap3a" class="a" autocomplete="off" hidden><input type="radio" name="tap3" id="tap3b" class="b" autocomplete="off" hidden><label for="tap3a"></label><label for="tap3b"></label></div></foreignObject></g></g>
+        <!-- season:frogs -->
         <g class="bob tap"><g class="splash"><ellipse cx="420" cy="351" rx="210" ry="142.8"/><ellipse cx="420" cy="351" rx="210" ry="142.8"/><ellipse cx="420" cy="351" rx="210" ry="142.8"/></g><g class="dip"><use href="#pad" x="210" y="208" width="420" height="286"/><foreignObject x="210" y="208" width="420" height="286"><div><input type="radio" name="tap7" id="tap7a" class="a" autocomplete="off" hidden><input type="radio" name="tap7" id="tap7b" class="b" autocomplete="off" hidden><label for="tap7a"></label><label for="tap7b"></label></div></foreignObject>
-          <use href="#flower" x="520" y="318" width="74" height="74"/>
+          <!-- season:gift --><use href="#flower" x="520" y="318" width="74" height="74"/><!-- /season:gift -->
           <g transform="translate(400 296) scale(1.5)"><g class="poke"><g class="frog"><g class="hop"><use href="#frog-body" x="-85" y="-75" width="170" height="145"/><g class="blink"><use href="#frog-eyes" x="-85" y="-75" width="170" height="145"/></g></g></g><ellipse class="hit" rx="80" ry="68"/><foreignObject x="-80" y="-68" width="160" height="136"><div><label for="tap7a"></label><label for="tap7b"></label></div></foreignObject></g><g class="zzz"><g class="z" style="--t:-0s"><use href="#z"/></g><g class="z" style="--t:-1.2s"><use href="#z"/></g><g class="z" style="--t:-2.4s"><use href="#z"/></g><g class="z" style="--t:-3.6s"><use href="#z"/></g><g class="z" style="--t:-4.8s"><use href="#z"/></g></g></g>
         </g></g>
+        <!-- /season:frogs -->
+        <!-- season:ducks -->
         <g class="paddle tap">
           <g fill="none" stroke="#fafaee" stroke-width="3"><ellipse class="ring" cx="150" cy="170" rx="120" ry="42" style="--t:-1s"/><ellipse class="ring" cx="150" cy="170" rx="120" ry="42" style="--t:-4s"/></g>
-          <g class="splash"><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/></g><g class="startle"><use href="#duck" x="52" y="50" width="205" height="142"/></g><text class="quack" x="228.3" y="30.8">Quack!</text><foreignObject x="52" y="50" width="205" height="142"><div><input type="radio" name="tap8" id="tap8a" class="a" autocomplete="off" hidden><input type="radio" name="tap8" id="tap8b" class="b" autocomplete="off" hidden><label for="tap8a"></label><label for="tap8b"></label></div></foreignObject>
+          <g class="splash"><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/><ellipse cx="150.4" cy="167.9" rx="112.8" ry="41"/></g><g class="startle"><use href="#duck" x="52" y="50" width="205" height="142"/></g><text class="quack" x="228.3" y="30.8"><!-- season:quack -->Quack!<!-- /season:quack --></text><foreignObject x="52" y="50" width="205" height="142"><div><input type="radio" name="tap8" id="tap8a" class="a" autocomplete="off" hidden><input type="radio" name="tap8" id="tap8b" class="b" autocomplete="off" hidden><label for="tap8a"></label><label for="tap8b"></label></div></foreignObject>
         </g>
+        <!-- /season:ducks -->
         <g class="bob tap" style="--t:-3s"><g class="splash"><ellipse cx="342" cy="520" rx="42" ry="28.6"/><ellipse cx="342" cy="520" rx="42" ry="28.6"/><ellipse cx="342" cy="520" rx="42" ry="28.6"/></g><g class="dip"><use href="#flower" x="300" y="478" width="84" height="84"/><foreignObject x="300" y="478" width="84" height="84"><div><input type="radio" name="tap4" id="tap4a" class="a" autocomplete="off" hidden><input type="radio" name="tap4" id="tap4b" class="b" autocomplete="off" hidden><label for="tap4a"></label><label for="tap4b"></label></div></foreignObject></g></g>
+        <!-- season:flower -->
         <g class="bob tap" style="--t:-5s"><g class="splash"><ellipse cx="419" cy="73" rx="31" ry="21.1"/><ellipse cx="419" cy="73" rx="31" ry="21.1"/><ellipse cx="419" cy="73" rx="31" ry="21.1"/></g><g class="dip"><use href="#flower" x="388" y="42" width="62" height="62"/><foreignObject x="388" y="42" width="62" height="62"><div><input type="radio" name="tap5" id="tap5a" class="a" autocomplete="off" hidden><input type="radio" name="tap5" id="tap5b" class="b" autocomplete="off" hidden><label for="tap5a"></label><label for="tap5b"></label></div></foreignObject></g></g>
+        <!-- /season:flower -->
         <g class="bob tap" style="--t:-1.5s"><g class="splash"><ellipse cx="34" cy="288" rx="26" ry="17.7"/><ellipse cx="34" cy="288" rx="26" ry="17.7"/><ellipse cx="34" cy="288" rx="26" ry="17.7"/></g><g class="dip"><use href="#flower" x="8" y="262" width="52" height="52"/><foreignObject x="8" y="262" width="52" height="52"><div><input type="radio" name="tap6" id="tap6a" class="a" autocomplete="off" hidden><input type="radio" name="tap6" id="tap6b" class="b" autocomplete="off" hidden><label for="tap6a"></label><label for="tap6b"></label></div></foreignObject></g></g>
+        <!-- season:front --><!-- /season:front -->
         <g class="flies">
           <circle class="fly" cx="300" cy="250" r="17" fill="url(#glow)"/>
           <circle class="fly" cx="560" cy="170" r="17" fill="url(#glow)"/>

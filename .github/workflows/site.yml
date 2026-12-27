@@ -28,12 +28,18 @@
 #
 # "draft: true" there, or a name that starts with _, keeps a note off the blog.
 # Notes in folders inside blogs/posts stay off it too.
+#
+# It also runs a little after midnight in the Philippines, so the pond changes with the
+# season by itself. .github/seasons/seasons.c has the dates. GitHub stops the daily runs
+# after 60 days without a push; the Actions tab has a button that starts them again.
 
 name: Site
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '7 16 * * *' # 12:07 AM in the Philippines
   workflow_dispatch:
 
 permissions:
@@ -63,6 +69,11 @@ jobs:
 
       - name: Turn the notes into blog posts
         run: tcc -Wall .github/blog/*.c -run @ blogs/posts/*.md
+
+      - name: Dress the pond for the season
+        run: >
+          tcc -Wall -I.github/blog .github/seasons/seasons.c .github/blog/files.c .github/blog/text.c
+          -run @ *.html blogs/*.html
 
       - name: Make the stylesheets for visitors who pressed a button
         run: |

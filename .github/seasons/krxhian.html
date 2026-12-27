@@ -1,0 +1,66 @@
+<!-- Copyright 2026 Frobbly Foundation, SPDX-License-Identifier: Apache-2.0 -->
+
+<!-- KrXhian's birthday: the party is on the profile page. Home only gets a sign. -->
+
+<!-- season:style -->
+<style>
+  /* --dusk is 0% by day and 66% at night, so every color darkens by itself. */
+  body {
+    --petal: color-mix(in srgb, #d3f0ff, #5f7fb0 calc(var(--dusk) * .5));
+    --petal-under: color-mix(in srgb, #93cdee, #3c5a90 calc(var(--dusk) * .6));
+    --sky-blue: color-mix(in srgb, #58b2f5, #1c3f78 calc(var(--dusk) * .5));
+    --mint: color-mix(in srgb, #a4e8ac, #2f6a68 calc(var(--dusk) * .5));
+    --ice: color-mix(in srgb, #bfe9ff, #47709c calc(var(--dusk) * .5));
+    --sponge: color-mix(in srgb, #fff6dc, #5d6a94 calc(var(--dusk) * .5));
+    --plate: color-mix(in srgb, #ffffff, #5b7399 calc(var(--dusk) * .6));
+    --post: color-mix(in srgb, #a9794f, #3a3048 calc(var(--dusk) * .6));
+  }
+  .quack { text-anchor: middle; font-size: 25px; }
+  .balloon { transform-box: view-box; transform-origin: 34px 286px; animation: drift 5s ease-in-out infinite alternate; }
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .9s ease-in-out infinite alternate; }
+  .balloon, .flame { animation-delay: var(--t, 0s); animation-play-state: var(--away, var(--play)); }
+  .candle-light { display: var(--night-only); }
+  .birthday-sign { font: 900 21px var(--display); text-anchor: middle; pointer-events: none; }
+  .birthday-sign .name { font-size: 33px; }
+  @keyframes drift { from { transform: rotate(-2deg); } to { transform: rotate(2.5deg); } }
+  @keyframes flicker { from { transform: scale(1, .9) rotate(-3deg); } to { transform: scale(.88, 1.12) rotate(4deg); } }
+</style>
+<!-- /season:style -->
+
+<!-- season:drawings -->
+    <g id="party-hat"><path d="M-18 0Q0 10 18 0L1 -46Z" style="fill:var(--sky-blue)"/><path d="M-18 0Q0 10 18 0L14.5 -9.5Q0 0 -14.6 -9.3ZM-11.2 -18Q0 -10 10.9 -19L7.6 -28Q0 -21 -7.6 -27.500Z" style="fill:var(--mint)"/><circle cy="-46" r="7" style="fill:var(--ice)"/></g>
+    <g id="balloon"><path d="M0 34L-5 41H5Z"/><path d="M0 -32C17 -32 26 -18 26 -3C26 15 11 34 0 36C-11 34 -26 15 -26 -3C-26 -18 -17 -32 0 -32Z"/><path d="M-15 -8C-15 -16 -11 -21 -6 -23" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
+    <g id="candle"><rect x="-3" y="-24" width="6" height="25" rx="2" fill="#fafaee"/><path d="M-3 -17L3 -21V-16L-3 -12ZM-3 -7L3 -11V-6L-3 -2Z" style="fill:var(--sky-blue)"/></g>
+    <path id="flame" d="M0 -40C5 -33 6 -31 6 -28.500A6 6 0 0 1 -6 -28.500C-6 -31 -4 -33 0 -40Z"/>
+<!-- /season:drawings -->
+
+<!-- season:quack -->Happy birthday, KrXhian!<!-- /season:quack -->
+
+<!-- season:maker -->
+    <use href="#party-hat" transform="translate(204 46) rotate(17) scale(1.75)"/>
+    <use href="#party-hat" transform="translate(238 235) rotate(7) scale(.5) translate(37 -63) rotate(17)"/>
+    <g>
+      <g class="balloon" style="--t:-4s"><path d="M34 286Q-22 230 -28 172" fill="none" stroke="#a9cfdc" stroke-width="2"/><use href="#balloon" x="-30" y="132" style="fill:var(--ice)"/></g>
+      <g class="balloon" style="--t:-1s"><path d="M34 286Q14 180 28 76" fill="none" stroke="#a9cfdc" stroke-width="2"/><use href="#balloon" x="29" y="36" style="fill:var(--mint)"/></g>
+      <g class="balloon" style="--t:-2.5s"><path d="M34 286Q-6 200 -12 122" fill="none" stroke="#a9cfdc" stroke-width="2"/><use href="#balloon" x="-14" y="82" style="fill:var(--sky-blue)"/></g>
+    </g>
+    <g transform="translate(34 290) scale(1.15)">
+      <ellipse cy="24" rx="54" ry="15" fill="#12324a" opacity=".25"/><ellipse cy="18" rx="50" ry="14.500" style="fill:var(--plate)"/>
+      <path d="M-38 -14V14A38 12 0 0 0 38 14V-14Z" style="fill:var(--sponge)"/><path d="M-38 5A38 12 0 0 0 38 5V11A38 12 0 0 1 -38 11Z" style="fill:var(--mint)"/>
+      <path d="M-38 -14V-5Q-34 3 -29 -1Q-24 9 -17 5Q-10 15 -3 8Q5 14 12 7Q19 11 25 3Q33 5 38 -5V-14Z" style="fill:var(--sky-blue)"/><ellipse cy="-14" rx="38" ry="12" style="fill:var(--ice)"/>
+      <circle class="candle-light" cy="-44" r="62" fill="url(#glow)" opacity=".6"/>
+      <use href="#candle" x="-17" y="-13"/><use href="#candle" x="17" y="-13"/><use href="#candle" y="-9"/>
+      <g fill="#ffb52e"><g class="flame"><use href="#flame" x="-17" y="-13"/></g><g class="flame" style="--t:-.5s"><use href="#flame" x="17" y="-13"/></g><g class="flame" style="--t:-.3s"><use href="#flame" y="-9"/></g></g>
+    </g>
+<!-- /season:maker -->
+
+<!-- season:scene --><svg class="scene" viewBox="0 0 720 560" role="img" aria-label="Frobbly the blue frog on a lily pad beside a sign that says Happy birthday, KrXhian, with a yellow duck paddling nearby among pale blue flowers"><!-- /season:scene -->
+
+<!-- season:gift -->
+          <g class="birthday-sign">
+            <ellipse cx="580" cy="385" rx="26" ry="8" style="fill:var(--frog-shadow)" opacity=".45"/>
+            <path d="M580 384L590 262" fill="none" style="stroke:var(--post)" stroke-width="10" stroke-linecap="round"/>
+            <g transform="translate(596 242) rotate(4)"><rect x="-94" y="-43" width="188" height="92" rx="12" style="fill:var(--sky-blue)"/><rect x="-94" y="-48" width="188" height="90" rx="12" style="fill:var(--paper)"/><text y="-14" style="fill:var(--ink)">Happy birthday,</text><text class="name" y="23" style="fill:var(--link)">KrXhian!</text></g>
+            <use href="#flower" x="553" y="360" width="46" height="46"/>
+          </g>
+<!-- /season:gift -->

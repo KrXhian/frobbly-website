@@ -1,2 +1,3 @@
-# GitHub leaves .github/ out of the Languages bar. This counts the blog builder.
+# GitHub leaves .github/ out of the Languages bar. This counts the blog builder and the seasons.
 .github/blog/* -linguist-vendored
+.github/seasons/* -linguist-vendored

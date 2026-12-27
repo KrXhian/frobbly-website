@@ -1,0 +1,44 @@
+<!-- Copyright 2026 Frobbly Foundation, SPDX-License-Identifier: Apache-2.0 -->
+
+<!-- Christmas: Santa hats, presents, poinsettias, and lights along the grass on every page. -->
+
+<!-- season:style -->
+<style>
+  /* --dusk is 0% by day and 66% at night, so every color darkens by itself. */
+  body {
+    --petal: color-mix(in srgb, #e9463f, #5a1f45 calc(var(--dusk) * .4));
+    --petal-under: color-mix(in srgb, #b52a2c, #3f1638 calc(var(--dusk) * .45));
+    --red: color-mix(in srgb, #e23b3b, #5a1f45 calc(var(--dusk) * .35));
+    --red-dark: color-mix(in srgb, #b82630, #40163a calc(var(--dusk) * .4));
+    --fur: color-mix(in srgb, #ffffff, #7f93b8 calc(var(--dusk) * .45));
+    --gold: color-mix(in srgb, #ffd24a, #7a5a4a calc(var(--dusk) * .2));
+    --paper-gift: color-mix(in srgb, #4d93e3, #22356f calc(var(--dusk) * .5));
+  }
+  .motion svg { overflow: visible; } /* room for the hat */
+  .quack { text-anchor: middle; translate: 0 -26px; }
+  .gifts { pointer-events: none; }
+  .wire { fill: none; stroke: #2b5145; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .light { fill: none; stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; animation: twinkle 3.2s steps(1) infinite; animation-delay: var(--t); animation-play-state: var(--play); }
+  @keyframes twinkle { 50% { opacity: .6; } 75% { opacity: 1; } }
+</style>
+<!-- /season:style -->
+
+<!-- season:bank --><path class="wire" d="M24 116Q48 126 72 117Q96 131 120 122Q144 135 168 126Q192 138 216 129Q240 140 264 131Q288 139 312 130Q336 135 360 126Q384 130 408 121Q432 123 456 114Q480 116 504 107Q528 108 552 99Q576 101 600 92Q624 95 648 86Q672 91 696 82Q720 90 744 81Q768 91 792 82Q816 96 840 87Q864 102 888 93Q912 109 936 100Q960 115 984 106Q1008 119 1032 110Q1056 122 1080 113Q1104 121 1128 112Q1152 117 1176 108Q1200 111 1224 102Q1248 104 1272 95Q1296 98 1320 89Q1344 94 1368 85Q1392 95 1416 86"/><path class="light" style="--t:-0s" d="M24 122h.01M216 135h.01M408 127h.01M600 98h.01M792 88h.01M984 112h.01M1176 114h.01M1368 91h.01" stroke="#ff5a4f"/><path class="light" style="--t:-0.8s" d="M72 123h.01M264 137h.01M456 120h.01M648 92h.01M840 93h.01M1032 116h.01M1224 108h.01M1416 92h.01" stroke="#ffd24a"/><path class="light" style="--t:-1.6s" d="M120 128h.01M312 136h.01M504 113h.01M696 88h.01M888 99h.01M1080 119h.01M1272 101h.01" stroke="#4fd0ff"/><path class="light" style="--t:-2.4s" d="M168 132h.01M360 132h.01M552 105h.01M744 87h.01M936 106h.01M1128 118h.01M1320 95h.01" stroke="#ff9de0"/><!-- /season:bank -->
+
+<!-- season:drawings -->
+    <g id="santa-hat"><path d="M-20 -2C-19 -30 -2 -49 21 -46C35 -43 40 -30 38 -15C32 -25 26 -28 20 -25C21 -16 21 -9 20 -2Z" style="fill:var(--red)"/><path d="M20 -25C14 -23 10 -20 7 -15" fill="none" style="stroke:var(--red-dark)" stroke-width="2.500" stroke-linecap="round"/><path d="M-20 0Q0 7 20 0" fill="none" style="stroke:var(--fur)" stroke-width="12" stroke-linecap="round"/><circle cx="38" cy="-11" r="8" style="fill:var(--fur)"/></g>
+<!-- /season:drawings -->
+
+<!-- season:frog-hat --><use href="#santa-hat" transform="translate(36 -63) rotate(12)"/><!-- /season:frog-hat -->
+<!-- season:duck-hat --><use href="#santa-hat" transform="translate(44 -92) scale(-.85 .85) rotate(10)"/><!-- /season:duck-hat -->
+<!-- season:quack -->Merry Christmas!<!-- /season:quack -->
+
+<!-- season:scene --><svg class="scene" viewBox="0 0 720 560" role="img" aria-label="Frobbly the blue frog in a Santa hat on a lily pad beside two presents, with a yellow duck in a Santa hat and red flowers"><!-- /season:scene -->
+
+<!-- season:gift -->
+          <g class="gifts">
+            <ellipse cx="566" cy="388" rx="50" ry="11" style="fill:var(--frog-shadow)" opacity=".45"/>
+            <path d="M564 330H610V384H564Z" style="fill:var(--paper-gift)"/><path d="M582 330H592V384H582ZM564 351H610V360H564Z" style="fill:var(--fur)"/><path d="M587 330C576 312 566 318 570 326C573 331 581 331 587 330C598 312 608 318 604 326C601 331 593 331 587 330Z" style="fill:var(--fur)"/>
+            <path d="M524 350H572V391H524Z" style="fill:var(--red)"/><path d="M520 343H576V355H520Z" style="fill:var(--red-dark)"/><path d="M543 343H553V391H543Z" style="fill:var(--gold)"/><path d="M548 343C535 323 523 330 528 339C531 344 541 344 548 343C561 323 573 330 568 339C565 344 555 344 548 343Z" style="fill:var(--gold)"/>
+          </g>
+<!-- /season:gift -->

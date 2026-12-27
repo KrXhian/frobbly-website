@@ -1,0 +1,60 @@
+<!-- Copyright 2026 Frobbly Foundation, SPDX-License-Identifier: Apache-2.0 -->
+
+<!-- New Year: party hats, confetti, the year in gold, and fireworks on the water at night. -->
+
+<!-- season:style -->
+<style>
+  /* --dusk is 0% by day and 66% at night, so every color darkens by itself. */
+  body {
+    --petal: color-mix(in srgb, #ffe59a, #7f7aa6 calc(var(--dusk) * .4));
+    --petal-under: color-mix(in srgb, #efbe4c, #5d4a7c calc(var(--dusk) * .5));
+    --gold: color-mix(in srgb, #ffcf3f, #7a6a5a calc(var(--dusk) * .12));
+    --gold-side: color-mix(in srgb, #d8932a, #4a3a5a calc(var(--dusk) * .35));
+    --hat: color-mix(in srgb, #3b3f9e, #232a70 calc(var(--dusk) * .4));
+    --coral: color-mix(in srgb, #f4695f, #47275a calc(var(--dusk) * .4));
+    --violet: color-mix(in srgb, #6f63cf, #8f86e6 calc(var(--dusk) * .8));
+    --white: color-mix(in srgb, #ffffff, #5b7399 calc(var(--dusk) * .5));
+  }
+  .motion svg { overflow: visible; } /* room for the hat */
+  .quack { text-anchor: middle; translate: 0 -28px; }
+  .confetti { pointer-events: none; }
+  .year { font: 900 80px var(--display); text-anchor: middle; pointer-events: none; }
+  .fireworks { display: var(--night-only); pointer-events: none; }
+  .burst { transform-box: fill-box; transform-origin: center; animation: burst 4.5s ease-out infinite; animation-delay: var(--t); animation-play-state: var(--away, var(--play)); }
+  @keyframes burst {
+    from { opacity: 0; transform: scale(.08); }
+    12% { opacity: 1; }
+    50% { opacity: 1; transform: scale(1); }
+    80%, to { opacity: 0; transform: scale(1.14); }
+  }
+</style>
+<!-- /season:style -->
+
+<!-- season:drawings -->
+    <g id="party-hat"><path d="M-18 0Q0 10 18 0L1 -46Z" style="fill:var(--hat)"/><path d="M-18 0Q0 10 18 0L15.9 -5.500Q0 4 -16 -5.300Z" style="fill:var(--gold)"/><g style="fill:var(--gold)"><circle cx="-5" cy="-11" r="2.600"/><circle cx="6" cy="-15" r="2.600"/><circle cx="-1" cy="-25" r="2.300"/></g><path d="M0 -59L3.700 -50.700L12.800 -49.700L6 -43.600L7.900 -34.700L0 -39.200L-7.900 -34.700L-6 -43.600L-12.800 -49.700L-3.700 -50.700Z" style="fill:var(--gold)"/></g>
+    <g id="burst" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M16.0 0.0L40.0 0.0M13.9 8.0L34.6 20.0M8.0 13.9L20.0 34.6M0.0 16.0L0.0 40.0M-8.0 13.9L-20.0 34.6M-13.9 8.0L-34.6 20.0M-16.0 0.0L-40.0 0.0M-13.9 -8.0L-34.6 -20.0M-8.0 -13.9L-20.0 -34.6M-0.0 -16.0L-0.0 -40.0M8.0 -13.9L20.0 -34.6M13.9 -8.0L34.6 -20.0" stroke-width="4"/><path d="M50.2 13.5h0M54.0 0.0h0M36.8 36.8h0M46.8 27.0h0M13.5 50.2h0M27.0 46.8h0M-13.5 50.2h0M0.0 54.0h0M-36.8 36.8h0M-27.0 46.8h0M-50.2 13.5h0M-46.8 27.0h0M-50.2 -13.5h0M-54.0 0.0h0M-36.8 -36.8h0M-46.8 -27.0h0M-13.5 -50.2h0M-27.0 -46.8h0M13.5 -50.2h0M-0.0 -54.0h0M36.8 -36.8h0M27.0 -46.8h0M50.2 -13.5h0M46.8 -27.0h0" stroke-width="6"/></g>
+<!-- /season:drawings -->
+
+<!-- season:frog-hat --><use href="#party-hat" transform="translate(37 -63) rotate(17)"/><!-- /season:frog-hat -->
+<!-- season:duck-hat --><use href="#party-hat" transform="translate(43 -91) rotate(-12) scale(.8)"/><!-- /season:duck-hat -->
+<!-- season:quack -->Happy {year}!<!-- /season:quack -->
+
+<!-- season:scene --><svg class="scene" viewBox="0 0 720 560" role="img" aria-label="Frobbly the blue frog on a lily pad in a party hat, with a yellow duck, confetti and a golden {year} floating nearby"><!-- /season:scene -->
+
+<!-- season:back -->
+        <g class="confetti">
+          <path class="bob" style="--t:-0.0s" d="M554 161l4.3 10.0l-5.1 2.2l-4.3 -10.0zM-16 151l9.7 1.2l-0.8 6.5l-9.7 -1.2zM80 531l-11.1 3.3l-1.8 -6.0l11.1 -3.3zM565 486l-12.1 5.9l-2.6 -5.3l12.1 -5.9zM420 521l-6.9 7.4l-4.5 -4.2l6.9 -7.4zM641 502l-12.7 1.4l-0.5 -5.1l12.7 -1.4zM599 221l8.0 5.2l-3.0 4.7l-8.0 -5.2zM348 545l-3.4 8.9l-6.3 -2.4l3.4 -8.9zM698 547l9.7 2.6l-1.4 5.5l-9.7 -2.6z" fill="var(--coral)"/>
+          <path class="bob" style="--t:-1.7s" d="M695 392l-1.6 11.6l-5.4 -0.8l1.6 -11.6zM688 34l12.6 0.7l-0.3 5.3l-12.6 -0.7zM281 506l6.0 10.2l-5.6 3.3l-6.0 -10.2zM134 428l-1.5 9.2l-6.7 -1.1l1.5 -9.2zM214 470l-1.2 9.1l-5.7 -0.7l1.2 -9.1zM681 133l-11.3 0.7l-0.4 -5.5l11.3 -0.7zM584 16l9.3 7.8l-3.4 4.0l-9.3 -7.8zM55 411l9.5 5.8l-2.6 4.4l-9.5 -5.8zM525 80l-11.8 6.0l-2.9 -5.6l11.8 -6.0z" fill="var(--gold)"/>
+          <path class="bob" style="--t:-3.4s" d="M723 274l10.2 3.5l-2.2 6.5l-10.2 -3.5zM-11 63l-13.0 4.8l-2.0 -5.3l13.0 -4.8zM-10 364l-8.9 2.1l-1.4 -5.9l8.9 -2.1zM729 180l-5.8 7.2l-4.7 -3.8l5.8 -7.2zM597 96l-9.4 1.6l-1.1 -6.5l9.4 -1.6zM533 546l7.1 5.7l-4.1 5.1l-7.1 -5.7zM37 230l-12.4 1.5l-0.6 -5.3l12.4 -1.5zM-15 487l-8.3 4.8l-3.0 -5.3l8.3 -4.8z" fill="var(--violet)"/>
+          <path class="bob" style="--t:-5.1s" d="M189 374l8.6 3.6l-2.0 4.7l-8.6 -3.6zM632 292l-11.9 3.0l-1.3 -5.0l11.9 -3.0zM15 296l-10.9 6.3l-2.5 -4.4l10.9 -6.3zM103 242l10.9 5.9l-2.6 4.8l-10.9 -5.9zM169 246l4.9 13.1l-6.1 2.3l-4.9 -13.1zM245 250l-10.1 3.0l-1.9 -6.3l10.1 -3.0zM88 319l-7.2 9.6l-5.0 -3.7l7.2 -9.6zM717 476l-12.2 1.9l-1.1 -6.6l12.2 -1.9z" fill="var(--white)"/>
+        </g>
+        <g class="fireworks">
+          <g transform="translate(232 262)"><use class="burst" style="--t:-1s;color:#ffd24a" href="#burst"/></g>
+          <g transform="translate(694 246) scale(1.15)"><use class="burst" style="--t:-2.2s;color:#ff8f9f" href="#burst"/></g>
+          <g transform="translate(100 478) scale(1.25)"><use class="burst" style="--t:-3.1s;color:#8fe3ea" href="#burst"/></g>
+        </g>
+<!-- /season:back -->
+
+<!-- season:flower -->
+        <g class="bob year" style="--t:-5s"><text x="406" y="102" style="fill:var(--pad-shadow)" opacity=".35">{year}</text><text x="392" y="91" style="fill:var(--gold-side)">{year}</text><text x="392" y="85" style="fill:var(--gold)">{year}</text></g>
+<!-- /season:flower -->
