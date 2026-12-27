@@ -6,7 +6,7 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define AUTHOR "Kristian Moreno"
+#define AUTHOR "KrXhian"
 #define LATEST 5    /* how many posts the Home page lists */
 #define PER_PAGE 10 /* how many posts the Blog page lists before it needs a page 2 */
 #define SUMMARY 170 /* how long the preview under a title may get */

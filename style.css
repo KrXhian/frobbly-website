@@ -116,15 +116,15 @@ body {
    ("shimmer") and fades ("glimmer"), and only fades in calm mode. The bottom one is
    still, so it is painted together with the water and costs nothing. The light moves
    12 times a second, too slow a drift to notice, and is a picture instead of an SVG
-   filter, which was worked out again on every repaint. Old computers need all of this
-   to scroll smoothly. */
+   filter, which was worked out again on every repaint. Old computers need all
+   of this to scroll smoothly. The picture has twice the pixels, for sharp screens. */
 .water::before,
 .water::after {
   content: "";
   position: absolute;
   inset: -200px;
-  background: url(images/water-light.webp);
-  opacity: calc(var(--light) * .9);
+  background: url(images/water-light.webp) 0 0 / 800px 800px;
+  opacity: calc(var(--light) * 1.2);
 }
 
 .water::after {
