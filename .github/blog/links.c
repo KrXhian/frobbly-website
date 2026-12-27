@@ -4,6 +4,7 @@
 /* Links: to other posts, to other pages and to other websites. */
 
 #include "links.h"
+#include "config.h"
 #include "files.h"
 #include "pictures.h"
 #include "words.h"
@@ -36,6 +37,14 @@ size_t scheme(Str url)
 }
 
 int is_web(Str url) { return starts(url, "http://") || starts(url, "https://"); }
+
+/* The start of a link typed in a note. Other websites open in a new tab. */
+static void open_link(Buf *b, Str url)
+{
+    adds(b, "<a href=\"");
+    add_safe(b, url);
+    adds(b, is_web(url) && !starts(url, SITE) ? "\" target=\"_blank\" rel=\"noopener\">" : "\">");
+}
 
 /* The address in "(address)", which starts at i. Returns where it ends, or 0. */
 static size_t link_target(Str t, size_t i, Str *url)
@@ -121,9 +130,8 @@ size_t add_words_link(Buf *b, Str t, int picture)
     add_inline(&words, label.len ? label : url);
     in_link = 0;
     if (scheme(url)) {
-        adds(b, "<a href=\"");
-        add_safe(b, url);
-        addall(b, "\">", words.s, "</a>", (char *)NULL);
+        open_link(b, url);
+        addall(b, words.s, "</a>", (char *)NULL);
     } else {
         const Post *p = find_post(url);
         if (p) add_post_link(b, "", p, words.s);
@@ -148,7 +156,7 @@ size_t add_address(Buf *b, Str t)
     }
     if (end == from) return 0;
     t = part(t, 0, end);
-    if (!in_link) { adds(b, "<a href=\""); add_safe(b, t); adds(b, "\">"); }
+    if (!in_link) open_link(b, t);
     add_safe(b, t);
     if (!in_link) adds(b, "</a>");
     return end;

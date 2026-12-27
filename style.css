@@ -47,6 +47,7 @@
   --light: .42;            /* brightness of the light on the water */
   --light-soft: .24;
   --koi-light: 1;
+  --dusk: 0%;              /* how far wide bands of color darken */
 
   /* The drawings */
   --pad-top: #7bb562;
@@ -72,14 +73,13 @@
   --breath: 3.4s;
   --day-only: inline;
   --night-only: none;
+  --fly: none;             /* what moves only at night */
+  --zzz: none;
 
   --display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Google Sans", sans-serif;
   --body: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --gutter: clamp(1.1rem, 4vw, 3rem);
   --shadow: 0 1px 2px rgb(18 50 74 / .12), 0 18px 44px -10px rgb(18 50 74 / .32);
-
-  /* Light on water. The thin bright web is where the noise crosses zero. */
-  --caustics: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='.0075 .0125' numOctaves='1' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -14 0 0 0 1'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23c)'/%3E%3C/svg%3E");
 }
 
 /* Night, with its own colors, is in choice/night.css. */
@@ -112,25 +112,26 @@ body {
   background: linear-gradient(to bottom, var(--water) calc(100% - 25rem), var(--middle) calc(100% - 14rem), var(--deep));
 }
 
-/* Two animations each: "shimmer" drifts the light across the pond, and
-   "glimmer" only fades it, so the water still feels alive in calm mode. */
+/* Two webs of light, one over the other. Only the top one moves: it drifts
+   ("shimmer") and fades ("glimmer"), and only fades in calm mode. The bottom one is
+   still, so it is painted together with the water and costs nothing. The light moves
+   12 times a second, too slow a drift to notice, and is a picture instead of an SVG
+   filter, which was worked out again on every repaint. Old computers need all of this
+   to scroll smoothly. */
 .water::before,
 .water::after {
   content: "";
   position: absolute;
   inset: -200px;
-  background: var(--caustics);
-  opacity: var(--light);
-  animation: shimmer 34s ease-in-out infinite alternate, glimmer 5s ease-in-out infinite alternate;
-  animation-play-state: var(--play), running;
+  background: url(images/water-light.webp);
+  opacity: calc(var(--light) * .9);
 }
 
 .water::after {
   background-size: 1240px 1240px;
   opacity: var(--light-soft);
-  animation-name: shimmer, glimmer-deep;
-  animation-duration: 46s, 5s;
-  animation-direction: alternate-reverse, alternate;
+  animation: shimmer 46s steps(138) infinite alternate-reverse, glimmer 5s steps(15) infinite alternate;
+  animation-play-state: var(--play), running;
 }
 
 /* Koi under the surface: bigger and darker the deeper they are. */
@@ -140,14 +141,14 @@ body {
   aspect-ratio: 5 / 2;
   overflow: visible;
   opacity: calc(var(--o) * var(--koi-light));
-  animation: swim-flat var(--lap) linear infinite;
+  animation: var(--path, swim-flat) var(--lap) linear infinite;
   animation-delay: var(--t);
   animation-play-state: var(--play);
 }
 .k1 { --size: 100px; --r: min(230px, 30vw); --lap: 25s; --beat: .62s; --t: -5s; --o: .6; top: 285px; left: 44%; color: #4a9fb3; }
-.k2 { --size: 135px; --r: min(240px, 32vw); --lap: 27s; --beat: .74s; --t: -4s; --o: .65; top: 40.5%; left: 42%; color: #4095ae; animation-name: swim-eight; }
+.k2 { --size: 135px; --r: min(240px, 32vw); --lap: 27s; --beat: .74s; --t: -4s; --o: .65; top: 40.5%; left: 42%; color: #4095ae; --path: swim-eight; }
 .k3 { --size: 170px; --r: min(250px, 32vw); --lap: 30s; --beat: .86s; --t: -9s; --o: .7; top: 62%; left: 46%; color: #3a8aab; scale: 1 -1; }
-.k4 { --size: 200px; --r: min(360px, 32vw); --lap: 42s; --beat: .98s; --t: -30s; --o: .75; bottom: 26rem; left: 38%; color: #35809f; animation-name: swim-eight; }
+.k4 { --size: 200px; --r: min(360px, 32vw); --lap: 42s; --beat: .98s; --t: -30s; --o: .75; bottom: 26rem; left: 38%; color: #35809f; --path: swim-eight; }
 .k5 { --size: 235px; --r: min(310px, 32vw); --lap: 48s; --beat: 1.1s; --t: -12s; --o: .85; bottom: 14.75rem; left: 42%; color: #174f7d; }
 
 /* ---------- Header: the grassy bank and hanging tabs ---------- */
@@ -383,6 +384,8 @@ time { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
 /* The maintainer's card on the About page. Pointing at the portrait shows the face detector's boxes. */
 .keeper { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 1.75rem clamp(2rem, 5vw, 4rem); align-items: center; margin-top: 1.75rem; }
 .keeper h2 { margin: .3rem 0 .2rem; }
+.keeper h2 a { color: inherit; text-decoration: none; }
+.keeper h2 a:hover { text-decoration: underline; }
 .keeper .fellow { margin-block: 0 .9rem; font-weight: 600; font-style: italic; }
 .keeper p { max-width: 52ch; }
 .keeper .kind { margin: 0; color: var(--ink-soft); font-weight: 600; }
@@ -390,18 +393,20 @@ time { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
 .ways a { display: inline-flex; align-items: center; gap: .5rem; }
 .ways svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
 .maker { display: block; width: 100%; height: auto; overflow: visible; pointer-events: auto; }
+.face { display: block; border-radius: 50%; } /* the portrait as a link */
 @media (max-width: 660px) {
   .keeper { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .keeper p { margin-inline: auto; }
   .ways { justify-content: center; }
   .maker { width: 220px; margin: 0 auto; }
+  .face { width: 220px; margin: 0 auto; }
 }
 .detected { opacity: 0; transition: opacity .15s; font: 700 18px var(--body); }
 .maker:hover .detected { opacity: 1; }
 
 .prose h4, .prose h5 { margin: 1.6rem 0 .5rem; font-family: var(--display); font-weight: 900; font-size: 1.15rem; line-height: 1.25; }
 .prose h5 { font-size: 1rem; }
-.prose img { display: block; max-width: 100%; height: auto; }
+.prose img { display: block; max-width: 100%; height: auto; max-height: 85vh; }
 .prose mark { background: #ffd863; color: #12324a; padding: 0 .2em; }
 .prose hr { margin: 2rem 0; border: 0; border-top: 2px solid var(--paper-line); }
 .prose ol { margin: 1.1rem 0; padding-left: 1.75rem; }
@@ -496,7 +501,7 @@ main { position: relative; }
 
 .bob, .ring, .swim, .paddle, .frog, .twirl, .pulse, .sway, .tide {
   animation-delay: var(--t, 0s);
-  animation-play-state: var(--play);
+  animation-play-state: var(--away, var(--play));
 }
 
 /* The frog hops when touched. "hit" stays still while he jumps and grows a little once touched,
@@ -508,9 +513,9 @@ main { position: relative; }
 .poke:hover { --eyes-open: inline; --eyes-shut: none; }
 .poke:hover ~ .zzz { opacity: 0; }
 
-@keyframes shimmer { to { transform: translate(150px, 90px) scale(1.06); } }
-@keyframes glimmer { from { opacity: calc(var(--light) * 1.24); } to { opacity: calc(var(--light) * .48); } }
-@keyframes glimmer-deep { from { opacity: calc(var(--light-soft) * .42); } to { opacity: calc(var(--light-soft) * 1.75); } }
+/* The stops slow down at both ends, like ease-in-out, which steps() can't do. */
+@keyframes shimmer { 25% { transform: translate(22px, 13px); } 50% { transform: translate(75px, 45px); } 75% { transform: translate(128px, 77px); } to { transform: translate(150px, 90px); } }
+@keyframes glimmer { from { opacity: calc(var(--light-soft) * .42); } 25% { opacity: calc(var(--light-soft) * .61); } 50% { opacity: calc(var(--light-soft) * 1.08); } 75% { opacity: calc(var(--light-soft) * 1.56); } to { opacity: calc(var(--light-soft) * 1.75); } }
 @keyframes bob { 50% { transform: translateY(-6px) rotate(1.5deg); } }
 @keyframes ring { from { transform: scale(.72); opacity: .95; } to { transform: scale(1.3); opacity: 0; } }
 @keyframes blink { 0%, 88%, 93%, 98%, 100% { transform: scaleY(1); } 90.5%, 95.5% { transform: scaleY(.08); } }
@@ -526,12 +531,27 @@ main { position: relative; }
 /* Fish. "joint" bends the spine: every joint turns a little after the one in front
    of it, so an S travels from head to tail. The two paths below carry the fish
    around the pond, facing the way they swim; --r sets how far they roam. */
-.joint { animation: bend var(--beat, .7s) ease-in-out infinite alternate; animation-delay: calc(var(--beat, .7s) * (var(--k) - 6)); animation-play-state: var(--play); }
-.fin { animation: paddle-fin 2.4s ease-in-out infinite alternate; animation-play-state: var(--play); }
+.joint { animation: bend var(--beat, .7s) ease-in-out infinite alternate; animation-delay: calc(var(--beat, .7s) * (var(--k) - 6)); animation-play-state: var(--away, var(--play)); }
+.fin { animation: paddle-fin 2.4s ease-in-out infinite alternate; animation-play-state: var(--away, var(--play)); }
 @keyframes bend { from { transform: rotate(calc(var(--a) * -1)); } to { transform: rotate(var(--a)); } }
 @keyframes paddle-fin { from { transform: rotate(-7deg); } to { transform: rotate(13deg); } }
 
+/* Drawings outside the window stand still, to save work on old computers. "--away" stops
+   them, and "here" takes it off while any part of a drawing is in the window; the fish
+   get 400px more, because they roam. "here" must not copy --play, because the copy isn't
+   updated when little Frobbly is pressed. Browsers that can't do this keep everything
+   moving. The first drawing on each page only holds the parts the others are made of,
+   and is never seen itself. */
+svg[width="0"] { --away: paused; }
+@supports (animation-timeline: view()) {
+  .scene, .swatch > svg, .koi { --away: paused; }
+  .scene, .swatch > svg { animation: here linear; animation-timeline: view(); }
+  .koi { animation: var(--path, swim-flat) var(--lap) linear infinite, here linear; animation-timeline: auto, view(block -400px); animation-delay: var(--t), 0s; animation-play-state: var(--play), running; }
+}
+@keyframes here { from, to { --away: initial; } }
+
 @keyframes swim-loop {
+
   0% { transform: translate(calc(var(--r) * 1.099), calc(var(--r) * 0.000)) rotate(101.0deg); }
   2.5% { transform: translate(calc(var(--r) * 1.056), calc(var(--r) * 0.119)) rotate(118.1deg); }
   5% { transform: translate(calc(var(--r) * 0.985), calc(var(--r) * 0.222)) rotate(130.6deg); }
@@ -710,6 +730,7 @@ main { position: relative; }
   background: radial-gradient(circle, #fffbd0 0 7%, #f4ef7a 13%, rgb(216 232 90 / .38) 25%, rgb(185 224 74 / 0) 68%);
 }
 .fireflies i, .fly { animation: wander 19s ease-in-out infinite, glow 4.2s ease-in-out infinite; animation-play-state: var(--play), running; }
+.fly { animation-name: var(--fly); }
 .flies { display: var(--night-only); }
 
 .fireflies i:nth-child(1) { left: 4%; top: 22%; animation-delay: -1s, -1.1s; }
@@ -743,7 +764,7 @@ main { position: relative; }
 
 /* Zzz. Each letter fades in and out; it also floats up unless the pond is calm. */
 .zzz { display: var(--night-only); transition: opacity .3s; }
-.z { animation: z-fade 6s linear infinite, z-rise 6s linear infinite; animation-delay: var(--t); animation-play-state: running, var(--play); }
+.z { animation: 6s linear infinite; animation-name: var(--zzz); animation-delay: var(--t); animation-play-state: running, var(--play); }
 @keyframes z-fade { 0%, 100% { opacity: 0; } 15%, 75% { opacity: 1; } }
 @keyframes z-rise {
   from { transform: translate(58px, -62px) scale(.5); }
@@ -1041,6 +1062,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--link) var(--water); }
   .site-header .tabs { margin-left: -.5rem; }
   .night { position: absolute; top: .55rem; right: calc(var(--gutter) - .5rem); margin: 0; }
   .daisies.b { display: none; }
+  .section-head { justify-content: flex-start; } /* keeps the link out from under little Frobbly */
 
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 4.25rem; gap: 2rem; }
   .page-head { grid-template-columns: minmax(0, 1fr) 34%; padding-top: 4.5rem; gap: 1rem; }

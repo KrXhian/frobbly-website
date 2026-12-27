@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 320">
+  <ellipse cx="118" cy="302" rx="104" ry="13" fill="#12324a" opacity=".18"/>
+  <g>
+    <path d="M91 12Q91 6 97 6H139Q145 6 145 12V74H91Z" fill="#dcb04a"/><path d="M99 6H110V74H99Z" fill="#f7e2a0"/><path d="M133 6H139Q145 6 145 12V74H133Z" fill="#b5842c"/>
+    <path d="M97 74H139V86H97Z" fill="#c79a3a"/>
+    <path d="M58 98Q58 84 72 84H164Q178 84 178 98V288Q178 302 164 302H72Q58 302 58 288Z" fill="#d8f1f6"/>
+    <path d="M58 270H178V288Q178 302 164 302H72Q58 302 58 288Z" fill="#a9dbe6"/>
+    <path d="M73 98H163V274H73Z" fill="#e3bd5c"/><path d="M77 102H159V270H77Z" fill="#2186e0"/><path d="M77 102H104L77 200Z" fill="#4aa3f0"/>
+    <path d="M64 100V284" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#fff" text-anchor="middle" font-family="Georgia,serif"><text x="118" y="136" font-size="12" letter-spacing=".5">PERFUME</text><text x="118" y="151" font-size="12" letter-spacing=".5">DESSERT</text><text x="118" y="196" font-size="15">Neroli &amp;</text><text x="118" y="214" font-size="15">Grapefruit</text></g>
+    <g transform="translate(190 266)"><circle r="36" fill="#f0954a"/><circle r="31" fill="#fdeede"/><g fill="#f58a7c"><path id="seg" d="M0 -4L-9 -25Q0 -30 9 -25Z"/><use href="#seg" transform="rotate(45)"/><use href="#seg" transform="rotate(90)"/><use href="#seg" transform="rotate(135)"/><use href="#seg" transform="rotate(180)"/><use href="#seg" transform="rotate(225)"/><use href="#seg" transform="rotate(270)"/><use href="#seg" transform="rotate(315)"/></g></g>
+    <g transform="translate(46 276)"><path d="M10 6Q-34 4 -40 24Q-10 34 10 6Z" fill="#6fa85a"/><g fill="#fff" stroke="#cfe2ea" stroke-width="1.500"><path id="pt" d="M0 -3C-13 -12 -10 -29 0 -31C10 -29 13 -12 0 -3Z"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></g><circle r="7" fill="#ffd863"/></g>
+  </g>
+</svg>

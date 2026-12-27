@@ -1,0 +1,193 @@
+/*
+ * Copyright 2026 Frobbly Foundation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/* Kristian's page. The rest of its look comes from style.css. */
+
+/* ---------- The top ---------- */
+
+.who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 390px); align-items: center; gap: 3rem; padding-block: 4.5rem 1rem; }
+.who p { max-width: 46ch; }
+.who h1 { font-size: clamp(2.6rem, 1.3rem + 4.9vw, 5.2rem); }
+.who a { color: var(--ink); }
+.who .role { margin: .7rem 0 .15rem; font-size: 1.22rem; font-weight: 600; }
+.who .also { margin-bottom: 1rem; font-style: italic; }
+.who .ways { max-width: none; justify-content: flex-start; }
+.who .maker { width: 94%; margin-inline: auto; border-radius: 50%; box-shadow: 0 0 0 11px var(--paper), 0 24px 50px 4px rgb(18 50 74 / .4); }
+
+/* ---------- Favorites: a band of light water across the pond ---------- */
+
+.likes, .cast { --band: color-mix(in oklab, var(--color), #0d2a40 var(--dusk)); background: var(--band); }
+.wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(38px, 6vw, 86px); fill: var(--band); pointer-events: none; }
+.wave.under { top: calc(100% - 1px); bottom: auto; scale: 1 -1; }
+.wave .grass { fill: color-mix(in oklab, #c6e58f, #0d2a40 var(--dusk)); }
+.wave .sky { fill: color-mix(in oklab, #8ccbf8, #0d2a40 var(--dusk)); }
+
+.likes {
+  --color: #a4e2da;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1.25fr;
+  align-items: end;
+  gap: 2.5rem clamp(1.75rem, 3.5vw, 3rem);
+  margin: clamp(6rem, 11vw, 9.5rem) calc(50% - 50vw);
+  padding: 2rem max(var(--gutter), calc(50vw - 620px + var(--gutter)));
+}
+.likes + section { scroll-margin-top: 1rem; }
+
+.shades { align-self: center; }
+.shades h2 { font-size: clamp(2rem, 1.3rem + 2vw, 2.9rem); }
+.shades p { margin: .7rem 0 1.4rem; font-size: 1.15rem; }
+.shades div { display: flex; gap: 2px; }
+.shades i { width: 44px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from var(--turn), transparent 0 30deg, var(--color) 30deg); filter: var(--art); }
+.shades i:nth-child(1) { --color: #dcefb0; --turn: 20deg; }
+.shades i:nth-child(2) { --color: #a9d46a; --turn: 120deg; }
+.shades i:nth-child(3) { --color: #d3f5ea; --turn: 220deg; }
+.shades i:nth-child(4) { --color: #5fc6c8; --turn: 60deg; }
+.shades i:nth-child(5) { --color: #a9d8f8; --turn: 280deg; }
+.shades i:nth-child(6) { --color: #4aa9ee; --turn: 170deg; }
+
+.song { display: block; padding-right: 8%; color: var(--ink); line-height: 1.4; text-decoration: none; }
+.song b, .scent b { display: block; font: 900 1.2rem/1.25 var(--display); }
+.song b { margin-top: .8rem; }
+.song:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+.sleeve { position: relative; display: block; }
+.sleeve img { position: relative; display: block; width: 100%; height: auto; box-shadow: var(--shadow); filter: var(--art); }
+/* The record, which slides out when you point at the song */
+.sleeve::before {
+  content: "";
+  position: absolute;
+  top: 4%;
+  right: -12%;
+  height: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fafaee 0 4%, #4aa9ee 4.5% 17%, #12324a 17.5% 30%, #1c4560 30.5% 43%, #12324a 43.5% 56%, #1c4560 56.5% 69.5%, #12324a 70%);
+  transition: transform .5s cubic-bezier(.2, .8, .3, 1);
+}
+.song:hover .sleeve::before { transform: translateX(22%) rotate(50deg); }
+
+.scent { display: grid; grid-template-columns: 56% 1fr; align-items: end; gap: .6rem; }
+.scent img { width: 100%; height: auto; filter: var(--art); }
+.scent p { font-size: 1rem; line-height: 1.4; }
+.scent b { margin-bottom: .3rem; }
+
+/* ---------- Photographs: prints floating on the pond ---------- */
+
+.prints { display: grid; grid-template-columns: 5fr 7fr; align-items: start; gap: 2.5rem; }
+.prints > div { display: grid; gap: 2.75rem; }
+.prints > div:last-child { padding-top: 3.5rem; }
+.prints > div > div { display: grid; grid-template-columns: 1fr 1.1fr; align-items: start; gap: 2.25rem; }
+
+/* The button stays straight and still, and only the print inside it turns. If the button
+   turned too, its edge would slip away from the mouse and back again, and it would shake. */
+.shot { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ink-soft); font: inherit; line-height: 1.35; cursor: zoom-in; pointer-events: auto; }
+.print { display: block; padding: 13px 13px 0; background: var(--paper); box-shadow: var(--shadow); pointer-events: none; rotate: var(--lean); transition: rotate .4s cubic-bezier(.2, .8, .3, 1); }
+.shot:hover .print, .shot:focus-visible .print { rotate: 0deg; }
+.shot img { display: block; width: 100%; height: auto; }
+.print span { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .85rem .2rem 1.05rem; text-align: left; }
+.shot b { color: var(--ink); font: 900 1.12rem/1.3 var(--display); }
+.shot[popovertarget="nabunturan"] { --lean: -1.6deg; }
+.shot[popovertarget="pughawng-langit"] { --lean: 1.8deg; }
+.shot[popovertarget="everblue-sky"] { --lean: 1.2deg; }
+.shot[popovertarget="float"] { --lean: -2.4deg; }
+.shot[popovertarget="sunny-summer-afternoon"] { --lean: 2.2deg; margin-top: 2.5rem; }
+
+/* ---------- A photo up close: a wave of its own color rises over the pond ---------- */
+
+.cast {
+  --shore: clamp(4.5rem, 14vh, 8.5rem); /* how much of the pond stays in sight */
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  height: calc(100vh - var(--shore));
+  height: calc(100dvh - var(--shore));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  color: var(--ink);
+  pointer-events: none; /* so a closing photo never blocks a click */
+  /* "!important" lets little Frobbly turn this on for a device that asks for less motion.
+     In calm mode it only fades. */
+  --leave: calc(.32s - .14s * var(--calm));
+  opacity: calc(1 - var(--calm));
+  translate: 0 calc(112% * (1 - var(--calm)));
+  transition: translate var(--leave) ease-in, opacity var(--leave), display var(--leave) allow-discrete, overlay var(--leave) allow-discrete !important;
+}
+.cast:popover-open { opacity: 1; pointer-events: auto; translate: none; animation: rise calc(.75s - .5s * var(--calm)) cubic-bezier(.2, .75, .25, 1); }
+/* The shade over the pond, which has to leave together with the photo */
+.cast::backdrop { background: rgb(10 36 60 / .4); opacity: 0; transition: opacity .18s, display .18s allow-discrete, overlay .18s allow-discrete; }
+.cast:popover-open::backdrop { opacity: 1; animation: rise-behind .4s; }
+@keyframes rise { from { opacity: calc(1 - var(--calm)); translate: 0 calc(112% * (1 - var(--calm))); } }
+@keyframes rise-behind { from { opacity: 0; } }
+
+#nabunturan { --color: #8ccbf8; }
+#pughawng-langit { --color: #c6e58f; }
+#everblue-sky { --color: #1f5a94; color: #fafaee; }
+#float { --color: #7dbcc6; }
+#sunny-summer-afternoon { --color: #7ea6cf; }
+
+.inside { display: grid; grid-template-columns: 5fr 7fr; align-content: safe center; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); height: 100%; max-width: 1240px; margin-inline: auto; padding: 1.5rem 5.5rem 2.5rem var(--gutter); overflow: auto; overscroll-behavior: contain; }
+.inside h3 { font-size: clamp(2.1rem, 1.2rem + 3.2vw, 4rem); line-height: 1.08; }
+.inside p { margin: .8rem 0 0; font-size: 1.15rem; }
+.inside .words { max-width: 32ch; margin-top: 1.3rem; font-size: 1.3rem; line-height: 1.45; }
+.inside .more { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin-top: 1.5rem; font-weight: 600; }
+.inside a { color: inherit; }
+.inside img { justify-self: center; width: auto; max-width: 100%; height: auto; max-height: max(260px, calc(100vh - var(--shore) - 5rem)); max-height: max(260px, calc(100dvh - var(--shore) - 5rem)); box-shadow: 0 30px 60px -20px rgb(10 36 60 / .55); }
+
+.close { position: absolute; z-index: 1; top: .25rem; right: max(1rem, var(--gutter)); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; }
+.close svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+
+/* The page behind stays still while a photo is open. Its scroll bar goes away too,
+   so where that bar takes up room (12px, see style.css) the page keeps the room empty. */
+:root:has(.cast:popover-open) { overflow: hidden; }
+@supports (animation-timeline: scroll()) and selector(::-webkit-scrollbar) {
+  @media (hover: hover) and (pointer: fine) {
+    :root:has(.cast:popover-open) body { padding-right: 12px; }
+  }
+}
+
+/* Older browsers can't open the photos, so they shouldn't show them all at once. */
+@supports not selector(:popover-open) { .cast { display: none; } }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 1000px) {
+  .likes { grid-template-columns: 1fr 1fr; }
+  .song { align-self: start; }
+  .shades, .scent { grid-column: 1 / -1; }
+  .scent { grid-template-columns: 180px 1fr; align-items: center; }
+}
+@media (max-width: 760px) {
+  .who { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+  .who .maker { width: 250px; }
+  .prints { grid-template-columns: minmax(0, 1fr); }
+  .prints > div:last-child { padding-top: 0; }
+  .inside { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: .5rem var(--gutter) 2rem; }
+  .inside h3 { padding-right: 4rem; }
+  .inside .words { margin-top: .8rem; font-size: 1.12rem; }
+  .inside .more { margin-top: .8rem; }
+  .inside img { justify-self: start; max-height: max(260px, calc(100dvh - var(--shore) - 23rem)); }
+}
+@media (max-width: 520px) {
+  .prints > div > div { grid-template-columns: minmax(0, 1fr); }
+  .shot[popovertarget="sunny-summer-afternoon"] { margin-top: 0; }
+  .song { font-size: .95rem; }
+  .song b { font-size: 1.02rem; }
+  .scent { grid-template-columns: 145px 1fr; }
+}
