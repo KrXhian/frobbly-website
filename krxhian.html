@@ -224,22 +224,39 @@
       <div class="section-head"><h2 id="photographs">Photographs</h2><a href="https://www.deviantart.com/nopetsallowed" target="_blank" rel="noopener">More on DeviantArt</a></div>
       <div class="prints">
         <div>
-          <button class="shot" popovertarget="nabunturan" aria-haspopup="dialog"><span class="print"><img src="images/photos/nabunturan.jpg" alt="Tall palm trees against a clear blue sky" width="774" height="1032"><span><b>In the Skies of Nabunturan</b> 2026</span></span></button>
-          <button class="shot" popovertarget="pughawng-langit" aria-haspopup="dialog"><span class="print"><img src="images/photos/pughawng-langit.jpg" alt="Bright green leaves under a deep blue sky" width="1004" height="796"><span><b>Pughaw'ng Langit</b> 2024</span></span></button>
+          <figure class="frame" id="see-nabunturan">
+            <button class="shot" popovertarget="nabunturan" aria-haspopup="dialog"><span class="print"><img src="images/photos/nabunturan.jpg" alt="Tall palm trees against a clear blue sky" width="774" height="1032"><span><b>In the Skies of Nabunturan</b> 2026</span></span></button>
+            <a class="open" href="#see-nabunturan" aria-label="In the Skies of Nabunturan"></a>
+          </figure>
+          <figure class="frame" id="see-pughawng-langit">
+            <button class="shot" popovertarget="pughawng-langit" aria-haspopup="dialog"><span class="print"><img src="images/photos/pughawng-langit.jpg" alt="Bright green leaves under a deep blue sky" width="1004" height="796"><span><b>Pughaw'ng Langit</b> 2024</span></span></button>
+            <a class="open" href="#see-pughawng-langit" aria-label="Pughaw'ng Langit"></a>
+          </figure>
         </div>
         <div>
-          <button class="shot" popovertarget="everblue-sky" aria-haspopup="dialog"><span class="print"><img src="images/photos/everblue-sky.jpg" alt="Rows of small clouds over street lamps at sunrise" width="1032" height="774"><span><b>Everblue sky</b> 2024</span></span></button>
+          <figure class="frame" id="see-everblue-sky">
+            <button class="shot" popovertarget="everblue-sky" aria-haspopup="dialog"><span class="print"><img src="images/photos/everblue-sky.jpg" alt="Rows of small clouds over street lamps at sunrise" width="1032" height="774"><span><b>Everblue sky</b> 2024</span></span></button>
+            <a class="open" href="#see-everblue-sky" aria-label="Everblue sky"></a>
+          </figure>
           <div>
-            <button class="shot" popovertarget="float" aria-haspopup="dialog"><span class="print"><img src="images/photos/float.jpg" alt="One big white cloud in a teal sky" width="868" height="921"><span><b>Float</b> 2023</span></span></button>
-            <button class="shot" popovertarget="sunny-summer-afternoon" aria-haspopup="dialog"><span class="print"><img src="images/photos/sunny-summer-afternoon.jpg" alt="Peach orchids lit by the sun, seen from below" width="1032" height="774"><span><b>A Sunny Summer Afternoon</b> 2024</span></span></button>
+            <figure class="frame" id="see-float">
+              <button class="shot" popovertarget="float" aria-haspopup="dialog"><span class="print"><img src="images/photos/float.jpg" alt="One big white cloud in a teal sky" width="868" height="921"><span><b>Float</b> 2023</span></span></button>
+              <a class="open" href="#see-float" aria-label="Float"></a>
+            </figure>
+            <figure class="frame" id="see-sunny-summer-afternoon">
+              <button class="shot" popovertarget="sunny-summer-afternoon" aria-haspopup="dialog"><span class="print"><img src="images/photos/sunny-summer-afternoon.jpg" alt="Peach orchids lit by the sun, seen from below" width="1032" height="774"><span><b>A Sunny Summer Afternoon</b> 2024</span></span></button>
+              <a class="open" href="#see-sunny-summer-afternoon" aria-label="A Sunny Summer Afternoon"></a>
+            </figure>
           </div>
         </div>
       </div>
 
-      <!-- Each photo up close. A click on its print opens it, and the browser does the rest. -->
+      <!-- Each photo up close. A click on its print opens it, and the browser does the rest.
+           The "open" and "shut" links do the same on older browsers that have no popover. -->
       <div class="cast" id="nabunturan" popover role="dialog" aria-labelledby="nabunturan-title">
         <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C200 66 380 58 600 34S1010 2 1200 22S1370 52 1440 44V70Z" opacity=".5"/><path d="M0 70V40C160 10 340 4 560 28S920 68 1120 46S1360 12 1440 24V70Z"/></svg>
         <button class="close" popovertarget="nabunturan" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+        <a class="shut" href="#closed" aria-label="Close"></a>
         <div class="inside">
           <div>
             <h3 id="nabunturan-title">In the Skies of Nabunturan</h3>
@@ -253,6 +270,7 @@
        <div class="cast" id="pughawng-langit" popover role="dialog" aria-labelledby="pughawng-langit-title">
         <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C200 66 380 58 600 34S1010 2 1200 22S1370 52 1440 44V70Z" opacity=".5"/><path d="M0 70V40C160 10 340 4 560 28S920 68 1120 46S1360 12 1440 24V70Z"/></svg>
         <button class="close" popovertarget="pughawng-langit" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+        <a class="shut" href="#closed" aria-label="Close"></a>
         <div class="inside">
           <div>
             <h3 id="pughawng-langit-title">Pughaw'ng Langit</h3>
@@ -266,6 +284,7 @@
        <div class="cast" id="everblue-sky" popover role="dialog" aria-labelledby="everblue-sky-title">
         <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C200 66 380 58 600 34S1010 2 1200 22S1370 52 1440 44V70Z" opacity=".5"/><path d="M0 70V40C160 10 340 4 560 28S920 68 1120 46S1360 12 1440 24V70Z"/></svg>
         <button class="close" popovertarget="everblue-sky" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+        <a class="shut" href="#closed" aria-label="Close"></a>
         <div class="inside">
           <div>
             <h3 id="everblue-sky-title">Everblue sky</h3>
@@ -279,6 +298,7 @@
        <div class="cast" id="float" popover role="dialog" aria-labelledby="float-title">
         <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C200 66 380 58 600 34S1010 2 1200 22S1370 52 1440 44V70Z" opacity=".5"/><path d="M0 70V40C160 10 340 4 560 28S920 68 1120 46S1360 12 1440 24V70Z"/></svg>
         <button class="close" popovertarget="float" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+        <a class="shut" href="#closed" aria-label="Close"></a>
         <div class="inside">
           <div>
             <h3 id="float-title">Float</h3>
@@ -292,6 +312,7 @@
        <div class="cast" id="sunny-summer-afternoon" popover role="dialog" aria-labelledby="sunny-summer-afternoon-title">
         <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C200 66 380 58 600 34S1010 2 1200 22S1370 52 1440 44V70Z" opacity=".5"/><path d="M0 70V40C160 10 340 4 560 28S920 68 1120 46S1360 12 1440 24V70Z"/></svg>
         <button class="close" popovertarget="sunny-summer-afternoon" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+        <a class="shut" href="#closed" aria-label="Close"></a>
         <div class="inside">
           <div>
             <h3 id="sunny-summer-afternoon-title">A Sunny Summer Afternoon</h3>

@@ -29,9 +29,8 @@
 
 /* ---------- Favorites: a band of light water across the pond ---------- */
 
-/* The likes write their colors as rgb(): Safari before 16.2 can't mix colors and paints them black. */
+/* These colors are written as rgb(), day first and darker with --dusk: Safari before 16.2 can't mix colors and paints them black. */
 .likes { --band: rgb(calc(64.31% - .6201 * var(--dusk)) calc(88.63% - .7533 * var(--dusk)) calc(85.49% - .6211 * var(--dusk))); }
-.cast { --band: color-mix(in oklab, var(--color), #0d2a40 var(--dusk)); }
 .likes, .cast { background: var(--band); }
 .wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(38px, 6vw, 86px); fill: var(--band); pointer-events: none; }
 .wave.under { top: calc(100% - 1px); bottom: auto; scale: 1 -1; }
@@ -141,11 +140,11 @@ html { overflow-x: clip; }
 @keyframes rise { from { opacity: calc(1 - var(--calm)); translate: 0 calc(112% * (1 - var(--calm))); } }
 @keyframes rise-behind { from { opacity: 0; } }
 
-#nabunturan { --color: #8ccbf8; }
-#pughawng-langit { --color: #c6e58f; }
-#everblue-sky { --color: #1f5a94; color: #fafaee; }
-#float { --color: #7dbcc6; }
-#sunny-summer-afternoon { --color: #7ea6cf; }
+#nabunturan { --band: rgb(calc(54.9% - .5188 * var(--dusk)) calc(79.61% - .6592 * var(--dusk)) calc(97.25% - .7503 * var(--dusk))); }
+#pughawng-langit { --band: rgb(calc(77.65% - .7589 * var(--dusk)) calc(89.8% - .7603 * var(--dusk)) calc(56.08% - .2898 * var(--dusk))); }
+#everblue-sky { --band: rgb(calc(12.16% - .0718 * var(--dusk)) calc(35.29% - .1919 * var(--dusk)) calc(58.04% - .3375 * var(--dusk))); color: #fafaee; }
+#float { --band: rgb(calc(49.02% - .4577 * var(--dusk)) calc(73.73% - .5952 * var(--dusk)) calc(77.65% - .5407 * var(--dusk))); }
+#sunny-summer-afternoon { --band: rgb(calc(49.41% - .456 * var(--dusk)) calc(65.1% - .5046 * var(--dusk)) calc(81.18% - .58 * var(--dusk))); }
 
 .inside { display: grid; grid-template-columns: 5fr 7fr; align-content: safe center; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); height: 100%; max-width: 1240px; margin-inline: auto; padding: 1.5rem 5.5rem 2.5rem var(--gutter); overflow: auto; overscroll-behavior: contain; }
 .inside h3 { font-size: clamp(2.1rem, 1.2rem + 3.2vw, 4rem); line-height: 1.08; }
@@ -167,8 +166,33 @@ html { overflow-x: clip; }
   }
 }
 
-/* Older browsers can't open the photos, so they shouldn't show them all at once. */
-@supports not selector(:popover-open) { .cast { display: none; } }
+/* Safari before 17 has no popover. There a link lies over each print, and the address says
+   which photo is open: #see-float. "#closed" is nowhere on the page, so closing never scrolls. */
+.frame { position: relative; margin: 0; scroll-margin-top: 12vh; }
+.open, .shut { display: none; }
+@supports not selector(:popover-open) {
+  .cast { display: none; }
+}
+@supports (not selector(:popover-open)) and selector(:has(a)) {
+  .open { display: block; position: absolute; inset: 0; cursor: zoom-in; }
+  :root:has(#see-nabunturan:target) #nabunturan,
+  :root:has(#see-pughawng-langit:target) #pughawng-langit,
+  :root:has(#see-everblue-sky:target) #everblue-sky,
+  :root:has(#see-float:target) #float,
+  :root:has(#see-sunny-summer-afternoon:target) #sunny-summer-afternoon {
+    display: block;
+    z-index: 100; /* over little Frobbly */
+    box-shadow: 0 0 0 100vmax rgb(10 36 60 / .4);
+    opacity: 1;
+    pointer-events: auto;
+    translate: none;
+    animation: rise calc(.75s - .5s * var(--calm)) cubic-bezier(.2, .75, .25, 1);
+  }
+  :root:has(.frame:target) { overflow: hidden; }
+  /* It covers the X, and the pond above the photo too */
+  .shut { display: block; position: absolute; z-index: 2; top: .25rem; right: max(1rem, var(--gutter)); width: 48px; height: 48px; }
+  .shut::before { content: ""; position: absolute; bottom: calc(100% + .25rem); right: calc(-1 * max(1rem, var(--gutter))); width: 100vw; height: 100vh; }
+}
 
 /* ---------- Small screens ---------- */
 
