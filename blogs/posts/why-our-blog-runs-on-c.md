@@ -13,13 +13,13 @@ Most blogs use a ready-made generator in JavaScript, Python, Ruby or Go. Those a
 
 ## We tried Python first
 
-Our first blog builder was in Python. It did the job, but for us it seemed to be lacking something, so we started over in C.
+Our first blog builder was in Python. It did the job, but for us it seemed to be lacking something. And honestly, we were sick and tired of Python. So we started over in C.
 
 ## We didn't want to look after a pile of packages
 
 Our program uses the C standard library and nothing else. There is no package list to update, and no plugin that stops working one morning because someone changed something upstream.
 
-It is about 1,800 lines, split into 13 small files with plain names: `posts.c` reads a note, `tables.c` makes tables, `links.c` makes links. If something looks wrong on the blog, we know which file to open.
+It is about 1,900 lines, split into 14 small files with plain names: `posts.c` reads a note, `tables.c` makes tables, `links.c` makes links. If something looks wrong on the blog, we know which file to open.
 
 ## C stays put
 
@@ -36,6 +36,19 @@ tcc .github/blog/*.c -run @ blogs/posts/*.md
 ```
 
 That one line builds the whole blog. GitHub runs it every time we push, and it compiles and finishes in under a second. Installing TCC takes longer than using it.
+
+## How it actually works
+
+```mermaid
+flowchart TD
+  A[We write a note in Skillweaver] --> B[We push it to GitHub]
+  B --> C[The blog program turns the note into a page]
+  C --> D[The season program dresses the pond]
+  D --> E[GitHub publishes the website]
+  E --> F[You read it on frobbly.org]
+```
+
+In our note, that flow is a [Mermaid](https://mermaid.js.org) diagram, which normally needs JavaScript to show up on a website. We don't have any, so we taught our C program to draw simple ones as plain HTML.
 
 ## It's not all fun
 
@@ -71,3 +84,5 @@ Now our links are plain links again, Back works, and there is still no JavaScrip
 Probably not, if you just want to start writing. Pick a ready-made tool and go.
 
 But if you want to understand every part of your own website, try building one small piece yourself. Ours is [open on GitHub](https://github.com/KrXhian/frobbly-website), so feel free to read it, borrow from it, or tell us what we got wrong.
+
+

@@ -32,6 +32,7 @@
  *     body.c      a note's blocks: paragraphs, lists, quotes, code
  *     tables.c    tables
  *     languages.c the bar of languages this website is written in
+ *     flow.c      simple Mermaid flows
  *     lines.c     telling a heading from a list item from a divider
  *     words.c     bold, italic, code and highlights
  *     links.c     links between posts and to other websites

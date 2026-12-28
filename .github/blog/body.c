@@ -5,6 +5,7 @@
 
 #include "body.h"
 #include "files.h"
+#include "flow.h"
 #include "languages.h"
 #include "lines.h"
 #include "tables.h"
@@ -88,7 +89,7 @@ static void add_box(Body *y, const Str *line, size_t from, size_t to, size_t ind
 /* Each take_ function below looks at line i. When a block of its kind starts
    there, it writes the block and returns the line after it. Otherwise 0. */
 
-/* ``` a box of code ```, or the languages bar */
+/* ``` a box of code ```, the languages bar, or a flow */
 static size_t take_code(Body *y, const Str *line, size_t lines, size_t i)
 {
     size_t end, indent = indent_of(line[i]);
@@ -96,15 +97,17 @@ static size_t take_code(Body *y, const Str *line, size_t lines, size_t i)
     size_t n = t.len ? run_of(t, t.s[0]) : 0;
     if (n < 3 || !(t.s[0] == '~' || (t.s[0] == '`' && find(t, n, '`') == t.len))) return 0;
     name = trim(part(t, n, t.len));
-    if (starts(name, "mermaid"))
-        warning(current, "Diagrams need JavaScript, so this one shows as text.");
     for (end = i + 1; end < lines; end++) {
         Str close = trim(line[end]);
         if (run_of(close, t.s[0]) >= n && run_of(close, t.s[0]) == close.len) break;
     }
     start_block(y, indent);
     if (name.len == 9 && starts(name, "languages")) add_languages(&y->out, end > i + 1 ? trim(line[i + 1]) : part(t, 0, 0));
-    else add_box(y, line, i + 1, end, indent);
+    else if (!starts(name, "mermaid") || !add_flow(&y->out, line, i + 1, end)) {
+        if (starts(name, "mermaid"))
+            warning(current, "Without JavaScript, only steps like A[Write] --> B[Push] can be drawn, so this diagram shows as text.");
+        add_box(y, line, i + 1, end, indent);
+    }
     return end + 1;
 }
 
