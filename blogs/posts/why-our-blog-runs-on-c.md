@@ -19,7 +19,7 @@ Our first blog builder was in Python. It did the job, but for us it seemed to be
 
 Our program uses the C standard library and nothing else. There is no package list to update, and no plugin that stops working one morning because someone changed something upstream.
 
-It is about 1,900 lines, split into 14 small files with plain names: `posts.c` reads a note, `tables.c` makes tables, `links.c` makes links. If something looks wrong on the blog, we know which file to open.
+It is about 1,950 lines, split into 14 small files with plain names: `posts.c` reads a note, `tables.c` makes tables, `links.c` makes links. If something looks wrong on the blog, we know which file to open.
 
 ## C stays put
 
@@ -78,6 +78,20 @@ So we let Cloudflare do the remembering:
 4. When you open the next page, Cloudflare sees the cookie and sends the night styles.
 
 Now our links are plain links again, Back works, and there is still no JavaScript. If you want to copy the idea, [our rules are on GitHub](https://github.com/KrXhian/frobbly-website/blob/main/.github/cloudflare.md).
+
+## Zooming, also without JavaScript
+
+Click a picture in this post, like the Skillweaver one near the top. It opens big, and on a computer with Chrome, Edge or Brave, your mouse wheel zooms in toward the spot you are pointing at. Move the mouse, and the picture moves with it.
+
+We first thought this part was impossible without JavaScript. It isn't. It's just sneaky:
+
+1. The C program writes a big hidden copy of each picture into the page. The browser itself knows how to open and close it.
+2. Behind the big picture is a tall, invisible page. Your wheel is really scrolling that page, and CSS turns the scrolling into zoom.
+3. CSS can't ask where your mouse is, but it knows when the mouse is over something. So the C program lays 144 invisible boxes over the picture, 16 across and 9 down, and CSS zooms toward the box you are on.
+
+On phones, and in Firefox and Safari, you get plus and minus buttons, then swipe or scroll to look around. On an older Safari, the picture simply opens on its own page.
+
+The one thing we still can't do is let you grab the picture and drag it with the mouse. That really does need JavaScript.
 
 ## Should you do this?
 
