@@ -1,9 +1,10 @@
 // Copyright 2026 Frobbly Foundation
 // SPDX-License-Identifier: Apache-2.0
 
-/* Pictures: finding the file and writing its address. */
+/* Pictures: finding the file, and the big view that opens on a click. */
 
 #include "pictures.h"
+#include "body.h"
 #include "config.h"
 #include "files.h"
 #include "links.h"
@@ -64,12 +65,60 @@ static char *picture_url(Str src)
     return url.s;
 }
 
-void add_picture(Buf *b, Str src, Str alt)
+static void add_img(Buf *b, const char *address, Str alt)
 {
-    adds(b, "<img src=\"");
-    if (is_web(src)) add_safe(b, src);
-    else adds(b, picture_url(src));
-    adds(b, "\" alt=\"");
+    addall(b, "<img src=\"", address, "\" alt=\"", (char *)NULL);
     add_safe(b, alt);
     adds(b, "\">");
+}
+
+/* The zoom is a row of hidden radio buttons, one per size, and labels that pick the next
+   or the last one. style.css (.big) shows only the labels that fit the size picked now. */
+static void add_big(Buf *b, const char *address, Str alt)
+{
+    enum { SIZES = 4 };
+    static const char *const size[] = {"Whole picture", "1.5 times bigger", "2 times bigger", "3 times bigger"};
+    static int pictures;
+    char id[32], now[4], less[4], more[4];
+    Buf tools = {0};
+    int i;
+
+    sprintf(id, "picture-%d", ++pictures);
+    addall(b, "<span class=\"picture\"><button type=\"button\" popovertarget=\"", id, "\" aria-label=\"Enlarge: ", (char *)NULL);
+    add_safe(b, alt.len ? alt : str("picture"));
+    adds(b, "\">");
+    add_img(b, address, alt);
+    addall(b, "</button><a href=\"", address, "\" aria-label=\"Open the picture\"></a>\n"
+           PAD "  <span class=\"big\" id=\"", id, "\" popover role=\"dialog\" aria-label=\"", (char *)NULL);
+    add_safe(b, alt.len ? alt : str("Picture"));
+    adds(b, "\">\n");
+    for (i = 1; i <= SIZES; i++) {
+        sprintf(now, "%d", i);
+        addall(b, PAD "    <input type=\"radio\" class=\"size", now, "\" id=\"", id, "-", now, "\" name=\"", id,
+               "\" aria-label=\"", size[i - 1], "\" autocomplete=\"off\"", i == 1 ? " checked" : "", ">\n", (char *)NULL);
+    }
+    addall(b, PAD "    <span class=\"view\"><button type=\"button\" class=\"away\" popovertarget=\"", id,
+           "\" popovertargetaction=\"hide\" tabindex=\"-1\" aria-label=\"Close\"></button><span class=\"zoomer\">", (char *)NULL);
+    add_img(b, address, alt);
+    for (i = 1; i <= SIZES; i++) {
+        sprintf(now, "%d", i);
+        sprintf(less, "%d", i > 1 ? i - 1 : i);
+        sprintf(more, "%d", i < SIZES ? i + 1 : i);
+        /* A click on the picture itself zooms in, and at the biggest size it goes back to the start. */
+        addall(b, "<label class=\"at", now, "\" for=\"", id, "-", i < SIZES ? more : "1", "\"></label>", (char *)NULL);
+        addall(&tools, "<label class=\"less at", now, "\" for=\"", id, "-", less, "\"></label>"
+               "<label class=\"more at", now, "\" for=\"", id, "-", more, "\"></label>", (char *)NULL);
+    }
+    addall(b, "</span></span>\n" PAD "    <span class=\"tools\">", tools.s, "</span>\n"
+           PAD "    <button type=\"button\" class=\"close\" popovertarget=\"", id,
+           "\" popovertargetaction=\"hide\" aria-label=\"Close\"></button>\n" PAD "  </span></span>", (char *)NULL);
+}
+
+void add_picture(Buf *b, Str src, Str alt, int zoom)
+{
+    Buf address = {0};
+    if (is_web(src)) add_safe(&address, src);
+    else adds(&address, picture_url(src));
+    if (zoom) add_big(b, address.s, alt);
+    else add_img(b, address.s, alt);
 }

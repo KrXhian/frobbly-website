@@ -36,7 +36,7 @@
  *     lines.c     telling a heading from a list item from a divider
  *     words.c     bold, italic, code and highlights
  *     links.c     links between posts and to other websites
- *     pictures.c  finding pictures
+ *     pictures.c  pictures, and zooming them
  *     files.c     reading, writing and error messages
  *     text.c      text that grows, and other small tools
  *

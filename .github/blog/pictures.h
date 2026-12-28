@@ -8,6 +8,7 @@
 
 #include "text.h"
 
-void add_picture(Buf *b, Str src, Str alt);
+/* zoom: a click opens the picture big, with buttons to zoom in and out. */
+void add_picture(Buf *b, Str src, Str alt, int zoom);
 
 #endif

@@ -86,7 +86,7 @@ size_t add_note_link(Buf *b, Str t, int picture)
     label = bar < t.len ? trim(part(t, bar + 1, t.len)) : part(t, 0, 0);
     if (!target.len) return 0;
     if (picture) {
-        add_picture(b, target, label);
+        add_picture(b, target, label, !in_link);
         return end + 2;
     }
     add(&words, "", 0);
@@ -117,7 +117,7 @@ size_t add_words_link(Buf *b, Str t, int picture)
         return end;
     }
     if (picture) {
-        add_picture(b, url, label);
+        add_picture(b, url, label, !in_link);
         return end;
     }
     add(&words, "", 0);
