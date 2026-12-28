@@ -80,8 +80,14 @@ static void add_big(Buf *b, const char *address, Str alt)
     static const char *const size[] = {"Whole picture", "1.5 times bigger", "2 times bigger", "3 times bigger"};
     static int pictures;
     char id[32], now[4], less[4], more[4];
-    Buf tools = {0};
+    Buf tools = {0}, spots = {0};
     int i;
+
+    /* In browsers where the wheel zooms, this grid tells where the mouse is. */
+    adds(&spots, "<span class=\"spots\">");
+    for (i = 0; i < 9; i++) adds(&spots, "<span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>"
+                                         "<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>");
+    adds(&spots, "</span>");
 
     sprintf(id, "picture-%d", ++pictures);
     addall(b, "<span class=\"picture\"><button type=\"button\" popovertarget=\"", id, "\" aria-label=\"Enlarge: ", (char *)NULL);
@@ -109,7 +115,7 @@ static void add_big(Buf *b, const char *address, Str alt)
         addall(&tools, "<label class=\"less at", now, "\" for=\"", id, "-", less, "\"></label>"
                "<label class=\"more at", now, "\" for=\"", id, "-", more, "\"></label>", (char *)NULL);
     }
-    addall(b, "</span></span>\n" PAD "    <span class=\"tools\">", tools.s, "</span>\n"
+    addall(b, spots.s, "</span>", spots.s, "</span>\n" PAD "    <span class=\"tools\">", tools.s, "</span>\n"
            PAD "    <button type=\"button\" class=\"close\" popovertarget=\"", id,
            "\" popovertargetaction=\"hide\" aria-label=\"Close\"></button>\n" PAD "  </span></span>", (char *)NULL);
 }

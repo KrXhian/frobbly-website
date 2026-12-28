@@ -428,7 +428,7 @@ time { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
 .big input { position: absolute; top: 0; left: 0; margin: 0; opacity: 0; pointer-events: none; }
 .big label { display: none; }
 .big .size1:checked ~ * .at1, .big .size2:checked ~ * .at2, .big .size3:checked ~ * .at3, .big .size4:checked ~ * .at4 { display: block; }
-.view { container-type: size; position: absolute; inset: 0; display: grid; place-content: start; overflow: auto; overscroll-behavior: contain; }
+.view { container-type: size; isolation: isolate; position: absolute; inset: 0; display: grid; place-content: start; overflow: auto; overscroll-behavior: contain; }
 .size2:checked ~ .view { --zoom: 1.5; }
 .size3:checked ~ .view { --zoom: 2; }
 .size4:checked ~ .view { --zoom: 3; }
@@ -449,6 +449,61 @@ time { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
 .big .close::before { content: "\00d7"; }
 .less.at1, .more.at4 { opacity: .45; cursor: default; }
 .big input:focus-visible ~ .tools { outline: 3px solid var(--duck); outline-offset: 5px; border-radius: 30px; }
+.spots { display: none; }
+/* The wheel zooms, and the picture follows the mouse. The wheel scrolls .view, which is taller than
+   it looks, and that scrolling grows the picture. .spots is an invisible grid of 16 by 9 over the
+   window: the spot under the mouse becomes the point the picture grows from. The picture has the
+   same grid on it, for before it grows. Chrome, Edge and Brave can do this; the others
+   keep the way above, with + and - and scrolling. */
+@supports selector(::scroll-button(up)) and (animation-timeline: scroll()) {
+  @media (hover: hover) and (pointer: fine) {
+    .big input, .big .zoomer label, .tools { display: none; }
+    .view { grid-template: 100% auto / 100%; scrollbar-width: none; scroll-behavior: smooth; }
+    .view > * { grid-area: 1 / 1 / 3 / 2; align-self: start; position: sticky; inset: 0 auto auto; width: 100%; height: 100cqh; }
+    .zoomer { --x: 50%; --y: 50%; place-content: center; z-index: 1; pointer-events: none; translate: none; transform-origin: var(--x) var(--y); animation: closer linear both; animation-timeline: scroll(nearest); transition: transform-origin 0s 99999s !important; /* stays put while the mouse is on a button */ }
+    .view:has(.spots i:hover) .zoomer { transition: transform-origin .3s ease-out !important; }
+    .spots { display: grid; grid-template-rows: repeat(9, 1fr); cursor: zoom-out; }
+    .zoomer .spots { pointer-events: auto; cursor: zoom-in; }
+    .view > .spots { animation: lift linear both; animation-timeline: scroll(nearest); }
+    .spots span { display: grid; grid-template-columns: repeat(16, 1fr); }
+    @keyframes closer { from { scale: 1; } to { scale: 4; } }
+    @keyframes lift { from { z-index: -1; } .5%, to { z-index: 2; } }
+    .view:has(.spots span:nth-child(1):hover) .zoomer { --y: 0%; }
+    .view:has(.spots span:nth-child(2):hover) .zoomer { --y: 12.5%; }
+    .view:has(.spots span:nth-child(3):hover) .zoomer { --y: 25%; }
+    .view:has(.spots span:nth-child(4):hover) .zoomer { --y: 37.5%; }
+    .view:has(.spots span:nth-child(5):hover) .zoomer { --y: 50%; }
+    .view:has(.spots span:nth-child(6):hover) .zoomer { --y: 62.5%; }
+    .view:has(.spots span:nth-child(7):hover) .zoomer { --y: 75%; }
+    .view:has(.spots span:nth-child(8):hover) .zoomer { --y: 87.5%; }
+    .view:has(.spots span:nth-child(9):hover) .zoomer { --y: 100%; }
+    .view:has(.spots i:nth-child(1):hover) .zoomer { --x: 0%; }
+    .view:has(.spots i:nth-child(2):hover) .zoomer { --x: 6.667%; }
+    .view:has(.spots i:nth-child(3):hover) .zoomer { --x: 13.33%; }
+    .view:has(.spots i:nth-child(4):hover) .zoomer { --x: 20%; }
+    .view:has(.spots i:nth-child(5):hover) .zoomer { --x: 26.67%; }
+    .view:has(.spots i:nth-child(6):hover) .zoomer { --x: 33.33%; }
+    .view:has(.spots i:nth-child(7):hover) .zoomer { --x: 40%; }
+    .view:has(.spots i:nth-child(8):hover) .zoomer { --x: 46.67%; }
+    .view:has(.spots i:nth-child(9):hover) .zoomer { --x: 53.33%; }
+    .view:has(.spots i:nth-child(10):hover) .zoomer { --x: 60%; }
+    .view:has(.spots i:nth-child(11):hover) .zoomer { --x: 66.67%; }
+    .view:has(.spots i:nth-child(12):hover) .zoomer { --x: 73.33%; }
+    .view:has(.spots i:nth-child(13):hover) .zoomer { --x: 80%; }
+    .view:has(.spots i:nth-child(14):hover) .zoomer { --x: 86.67%; }
+    .view:has(.spots i:nth-child(15):hover) .zoomer { --x: 93.33%; }
+    .view:has(.spots i:nth-child(16):hover) .zoomer { --x: 100%; }
+    /* A press snaps the scrolling to twice the size, or back to the start. */
+    .view::before, .view::after { content: ""; grid-area: 1 / 1; height: 0; }
+    .view::after { grid-area: 2 / 1; height: 255cqh; scroll-margin-top: 15cqh; animation: start .1s; }
+    @keyframes start { from { height: 0; } } /* nothing to scroll at first, so it never opens zoomed in */
+    .view:has(.spots:active) { scroll-snap-type: y mandatory; }
+    .view:has(.zoomer .spots:active)::after, .view:has(> .spots:active)::before { scroll-snap-align: start; }
+    .view::scroll-button(up), .view::scroll-button(down) { content: "\2212" / "Zoom out"; position: absolute; z-index: 1; bottom: 1.1rem; left: calc(50% - 53px); box-sizing: border-box; width: 48px; height: 48px; padding: 0; border: 2px solid #fafaee; border-radius: 50%; background: #12324a; color: #fafaee; font: 700 1.6rem/42px var(--body); text-align: center; box-shadow: var(--shadow); cursor: pointer; }
+    .view::scroll-button(down) { content: "+" / "Zoom in"; left: calc(50% + 5px); }
+    .view::scroll-button(up):disabled, .view::scroll-button(down):disabled { opacity: .45; cursor: default; }
+  }
+}
 /* The page behind stays still, and keeps the room its scroll bar took (12px). */
 :root:has(.big:popover-open) { overflow: hidden; }
 @supports (animation-timeline: scroll()) and selector(::-webkit-scrollbar) {
