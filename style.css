@@ -65,6 +65,7 @@
   --duck-body: #ffd863;
   --duck-wing: #f3bd3d;
   --art: none;
+  --frame: none;           /* turns the question card's answer light at night */
 
   /* What changes at night besides colour */
   --eyes-open: inline;
@@ -1149,8 +1150,117 @@ html { scrollbar-width: thin; scrollbar-color: var(--link) var(--water); }
   .motion, .say { border: 1px solid; }
 }
 
+/* ---------- Question card ----------
+   Little Frobbly opens a pop-up card. There is no JavaScript, so the page itself keeps track:
+   - A ready-made question is a checkbox, and checking it shows our own answer.
+   - A typed question is a plain form. Its answer loads in the small frame, from /ask.
+     ":user-valid" is how the page knows that a question was typed and sent.
+   - "Back to the questions" resets the form, which undoes both.
+   Browsers that can't do this keep only the animation button above. */
+
+.open-ask, .ask > :not(.ask-in), .ask-in > :not(.ask-foot), .ask-foot > :not(.motion), .motion .name { display: none; }
+
+@supports selector(:popover-open) and selector(:user-valid) {
+  .open-ask {
+    position: fixed;
+    z-index: 4;
+    right: calc(20px + env(safe-area-inset-right));
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--paper-hover);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform .2s cubic-bezier(.2, .8, .3, 1);
+  }
+  .open-ask:hover { transform: scale(1.06); }
+  .open-ask:active { transform: scale(.94); }
+  .open-ask:focus-visible { outline: 3px solid var(--duck); outline-offset: 3px; }
+  .open-ask svg { width: 44px; overflow: visible; pointer-events: none; }
+  .open-ask:hover .say, .open-ask:focus-visible .say { opacity: 1; }
+  :root:has(.ask:popover-open) .open-ask { opacity: 0; pointer-events: none; } /* Frobbly is on the card */
+
+  .ask {
+    box-sizing: border-box;
+    position: fixed;
+    inset: auto calc(20px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) auto;
+    width: min(25rem, 100vw - 2rem);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow: visible;
+    pointer-events: auto;
+  }
+  .ask > .sit { display: block; position: absolute; right: 4.2rem; bottom: calc(100% - 7px); width: 92px; overflow: visible; pointer-events: none; }
+  .ask > .shut-ask { display: grid; place-items: center; position: absolute; z-index: 1; top: .6rem; right: .6rem; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .ask > .shut-ask:hover { background: var(--code); }
+  .shut-ask svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+  .ask :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .ask-in { box-sizing: border-box; max-height: calc(100vh - 130px); max-height: calc(100dvh - 130px); padding: 1.4rem 1.4rem .9rem; border-radius: inherit; overflow-y: auto; }
+  .ask .ask-in > form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .ask p { margin: 0; }
+  .ask h2 { margin: 0; padding-right: 2.5rem; font: 900 1.35rem/1.25 var(--display); }
+
+  .ask form > [role="status"] { position: absolute; } /* takes no space until it has something to say */
+  .ask form:has(.ask-list :checked) > [role="status"] { position: static; }
+  .ask form:has([name="question"]:user-valid) > [role="status"] { position: absolute; }
+
+  .ask-list { margin-top: 1rem; border-top: 1px solid var(--paper-line); }
+  .ask-list label { position: relative; display: block; padding: .75rem 0; border-bottom: 1px solid var(--paper-line); color: var(--link); font-weight: 600; line-height: 1.4; cursor: pointer; }
+  .ask-list label:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .ask-list input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .ask-list label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  .ask .ready, .reply, .ask-back { display: none; }
+  .ask .asked { padding-right: 2.5rem; color: var(--ink-soft); font-size: 1rem; font-weight: 600; }
+  .ask .ready { gap: .7rem; font-size: 1.08rem; line-height: 1.55; }
+  form:has(.q1:checked) .a1, form:has(.q2:checked) .a2, form:has(.q3:checked) .a3 { display: grid; }
+  .ask form:has(.ask-list :checked, [name="question"]:user-valid) :is(.ask-start, .plea) { display: none; }
+  .ask form:has(.ask-list :checked, [name="question"]:user-valid) .ask-back { display: block; justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font: 600 1rem/1.4 var(--body); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .ask form:has([name="question"]:user-valid) .ready { display: none; }
+  .ask form:has([name="question"]:user-valid) .reply { display: block; position: relative; height: 15rem; }
+  .reply iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; color-scheme: only light; filter: var(--frame); }
+
+  .ask-bar { display: flex; gap: .5rem; }
+  .ask-bar input { box-sizing: border-box; flex: 1; min-width: 0; height: 48px; padding: 0 1rem; border: 2px solid var(--ink-soft); border-radius: 99px; background: var(--paper-hover); color: var(--ink); font: 400 max(1rem, 16px) var(--body); }
+  .ask-bar input::placeholder { color: var(--ink-soft); opacity: 1; }
+  .ask-bar button { height: 48px; padding: 0 1.2rem; border: 0; border-radius: 99px; background: var(--ink); color: var(--paper); font: 600 1rem var(--body); cursor: pointer; }
+  .ask .plea { color: var(--ink-soft); font-size: .9rem; line-height: 1.45; }
+  .ask-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .75rem; color: var(--ink-soft); font-size: .85rem; line-height: 1.35; }
+  .ask-foot > :not(.motion) { display: inline; }
+
+  /* On the card, the animation button is a small switch. */
+  .ask .motion { position: relative; inset: auto; flex: none; display: block; width: auto; height: auto; border-radius: 99px; background-color: transparent; box-shadow: none; transform: none; }
+  .ask .motion :is(svg, .say) { display: none; }
+  .motion .name { display: flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .9rem; font-weight: 600; }
+  .motion i { position: relative; width: 38px; height: 22px; border-radius: 99px; background: var(--switch); overflow: hidden; }
+  .motion i::before { content: ""; position: absolute; inset: 0; background: var(--switch-on); opacity: calc(1 - var(--calm)); }
+  .motion i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fafaee; transform: translateX(calc(16px * (1 - var(--calm)))); }
+
+  @media (max-width: 520px) {
+    .open-ask { width: 54px; height: 54px; right: calc(12px + env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .open-ask svg { width: 38px; }
+    .ask { right: 1rem; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  }
+  @media (forced-colors: active) { .open-ask, .ask, .motion i { border: 1px solid; } .motion i::after { background: CanvasText; } }
+}
+
 @media print {
-  .motion, .scrollbar { display: none !important; }
+  .motion, .open-ask, .ask, .scrollbar { display: none !important; }
 }
 
 /* ---------- Small screens ---------- */

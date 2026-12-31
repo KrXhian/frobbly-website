@@ -14,7 +14,7 @@
   .water::before { opacity: calc(var(--light) * 1.5); }
   .beach { pointer-events: none; filter: var(--art); }
   .shades { display: var(--eyes-open); }
-  .motion .blink, .scene .blink, .maker .blink { animation: none; }
+  :is(.motion, .open-ask, .sit) .blink, .scene .blink, .maker .blink { animation: none; }
 </style>
 <!-- /season:style -->
 

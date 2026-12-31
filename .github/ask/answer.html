@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Copyright 2026 Frobbly Foundation, SPDX-License-Identifier: Apache-2.0 -->
+<!-- What the question card's frame shows. Everything above the "answer" line is sent right away,
+     so "One moment" shows while the answer is written. It has no background, and style.css turns
+     its colors light at night. The question and the answer must have their &, <, > and "
+     escaped first. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Answer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: only light; }
+    body { margin: 0; color: #12324a; font: 1.08rem/1.55 "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    p { margin: 0 0 .7rem; }
+    a { color: #0b6680; }
+    .asked { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-right: 2.5rem; color: #3d5a6c; font-size: 1rem; font-weight: 600; }
+    .note { color: #3d5a6c; font-size: .85rem; font-weight: 600; }
+    .wait:has(~ .answer) { display: none; }
+  </style>
+</head>
+<body>
+  <p class="asked">{{question}}</p>
+  <p class="wait" role="status">One moment&hellip;</p>
+<!-- answer -->
+  <p class="answer" role="status">{{answer}}</p>
+  <p class="note">{{note}}</p>
+</body>
+</html>

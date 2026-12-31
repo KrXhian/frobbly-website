@@ -10,7 +10,7 @@ body:has(.motion .odd:checked) { --play: paused; --calm: 1; }
   body:has(.motion .odd:checked) { --play: running; --calm: 0; }
 }
 
-body:has(.motion .odd:checked) .motion {
+body:has(.motion .odd:checked) :is(.motion, .open-ask, .sit) {
   --eyes-open: none;
   --eyes-shut: inline;
   --blink: none;
@@ -19,15 +19,15 @@ body:has(.motion .odd:checked) .motion {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:has(.motion .odd:checked) .motion { --eyes-open: inline; --eyes-shut: none; --blink: blink; --to-play: none; --to-rest: inline; }
-  body:not(:has(.motion .odd:checked)) .motion {
+  body:has(.motion .odd:checked) :is(.motion, .open-ask, .sit) { --eyes-open: inline; --eyes-shut: none; --blink: blink; --to-play: none; --to-rest: inline; }
+  body:not(:has(.motion .odd:checked)) :is(.motion, .open-ask, .sit) {
     --eyes-open: none;
     --eyes-shut: inline;
     --blink: none;
     --to-play: inline;
     --to-rest: none;
   }
-  body:not(:has(.motion .odd:checked)) .say { animation: say 7s; }
+  body:not(:has(.motion .odd:checked)) .motion .say { animation: say 7s; }
 }
 
 /* Each press loads one of these empty pictures, and Cloudflare sends the cookie with it. */

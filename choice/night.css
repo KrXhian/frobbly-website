@@ -45,6 +45,7 @@
     --duck-body: #e3ba58;
     --duck-wing: #c99a3c;
     --art: brightness(.8) saturate(.92);
+    --frame: invert(1) hue-rotate(180deg);
     --eyes-open: none;
     --eyes-shut: inline;
     --blink: none;
@@ -96,6 +97,7 @@
     --duck-body: #e3ba58;
     --duck-wing: #c99a3c;
     --art: brightness(.8) saturate(.92);
+    --frame: invert(1) hue-rotate(180deg);
     --eyes-open: none;
     --eyes-shut: inline;
     --blink: none;

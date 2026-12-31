@@ -266,8 +266,39 @@
 
   <div class="scrollbar" aria-hidden="true"><i></i></div>
 
-  <!-- Little Frobbly in the corner: click him to play or reduce the animations -->
-  <div class="motion"><svg viewBox="-85 -75 170 145" aria-hidden="true"><use href="#frog-body" x="-85" y="-75" width="170" height="145"/><g class="blink"><use href="#frog-eyes" x="-85" y="-75" width="170" height="145"/></g></svg><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off" checked><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><span class="say" id="motion-now"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></div>
+  <!-- Little Frobbly in the corner opens a card to ask a question. A pop-up, a form and a frame
+       do all of it, with no JavaScript. The "Question card" part of style.css tells how. -->
+  <button class="open-ask" type="button" popovertarget="ask" aria-labelledby="ask-now"><svg viewBox="-85 -75 170 145" aria-hidden="true"><use href="#frog-body" x="-85" y="-75" width="170" height="145"/><g class="blink"><use href="#frog-eyes" x="-85" y="-75" width="170" height="145"/></g></svg><span class="say" id="ask-now">Ask a question</span></button>
+  <div class="ask" id="ask" popover role="dialog" aria-labelledby="ask-title">
+    <svg class="sit" viewBox="-85 -75 170 145" aria-hidden="true"><use href="#frog-body" x="-85" y="-75" width="170" height="145"/><g class="blink"><use href="#frog-eyes" x="-85" y="-75" width="170" height="145"/></g></svg>
+    <button class="shut-ask" type="button" popovertarget="ask" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    <div class="ask-in">
+      <form action="/ask" method="post" target="answer" autocomplete="off">
+        <div class="ask-start">
+          <h2 id="ask-title">What are you looking for?</h2>
+          <p>Ask about Skillweaver or the foundation.</p>
+          <div class="ask-list">
+            <label><input class="q1" type="checkbox">What is Skillweaver?</label>
+            <label><input class="q2" type="checkbox">Is it free to use?</label>
+            <label><input class="q3" type="checkbox">What does the foundation do?</label>
+          </div>
+        </div>
+        <div role="status">
+          <div class="ready a1"><p class="asked">What is Skillweaver?</p><p>Skillweaver is our free, open source notes app for Windows. You write notes, link them together, and see them grow into a map of your ideas.</p><p><a href="https://skillweaver.ai" target="_blank" rel="noopener">Visit skillweaver.ai</a></p></div>
+          <div class="ready a2"><p class="asked">Is it free to use?</p><p>Yes, Skillweaver is free and open source, and you don&rsquo;t need an account. AI is optional: you bring your own key, which its provider may charge for, or run a model on your own PC.</p><p><a href="https://skillweaver.ai/download/" target="_blank" rel="noopener">Download Skillweaver</a></p></div>
+          <div class="ready a3"><p class="asked">What does the foundation do?</p><p>We make non-profit software, study machine learning, and share what we learn along the way. We&rsquo;re a small volunteer effort.</p><p><a href="about">Read more about us</a></p></div>
+        </div>
+        <div class="reply"><iframe name="answer" title="Answer" srcdoc="&lt;style&gt;:root{color-scheme:only light}body{margin:0;color:#3d5a6c;font:16px/1.5 Google Sans,Segoe UI,sans-serif}&lt;/style&gt;Press Ask to send your question."></iframe></div>
+        <button class="ask-back" type="reset">Back to the questions</button>
+        <div class="ask-bar"><input type="text" name="question" maxlength="200" required placeholder="Write a question" aria-label="Your question"><button type="submit">Ask</button></div>
+        <p class="plea">We&rsquo;re a small volunteer non-profit with no budget for AI. Everyone shares the same few free answers each day, so please go easy on them.</p>
+      </form>
+      <div class="ask-foot"><span>An AI answers. Please don&rsquo;t share private details.</span>
+        <!-- Plays or reduces the animations. Browsers with no pop-ups show only this, as a Frobbly in the corner. -->
+        <div class="motion"><svg viewBox="-85 -75 170 145" aria-hidden="true"><use href="#frog-body" x="-85" y="-75" width="170" height="145"/><g class="blink"><use href="#frog-eyes" x="-85" y="-75" width="170" height="145"/></g></svg><span class="name" aria-hidden="true">Animations<i></i></span><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off" checked><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press even" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><input class="press odd" type="radio" name="motion" aria-labelledby="motion-now" autocomplete="off"><span class="say" id="motion-now"><span class="to-play">Play animations</span><span class="to-rest">Reduce animations</span></span></div>
+      </div>
+    </div>
+  </div>
 
   <footer class="deep">
     <svg class="swell" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V34C180 4 330 10 520 34S880 66 1060 40S1330 8 1440 26V70Z" fill="#12324a"/></svg>
