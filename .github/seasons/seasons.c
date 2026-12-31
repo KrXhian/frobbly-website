@@ -36,7 +36,7 @@ static const Season seasons[] = {
     {"birthday",    3, 22,  3, 22},
     {"krxhian",     4, 20,  4, 20},
     {"valentines",  2,  8,  2, 14},
-    {"new-year",   12, 27,  1,  7},
+    {"new-year",   12, 27,  1,  2},
     {"lent",   EASTER, -46, EASTER, -1}, /* from Ash Wednesday */
     {"summer", EASTER, 0,    5, 31},
     {"halloween",  10, 15, 10, 31},
