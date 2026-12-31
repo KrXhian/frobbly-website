@@ -63,7 +63,7 @@ html { overflow-x: clip; }
 .shades i:nth-child(5) { --color: #a9d8f8; --turn: 280deg; }
 .shades i:nth-child(6) { --color: #4aa9ee; --turn: 170deg; }
 
-.song { display: block; padding-right: 8%; color: var(--ink); line-height: 1.4; text-decoration: none; }
+.song { display: block; width: 100%; padding: 0 8% 0 0; border: 0; background: none; color: var(--ink); font: inherit; line-height: 1.4; text-align: left; cursor: pointer; pointer-events: auto; }
 .song b, .scent b { display: block; font: 900 1.2rem/1.25 var(--display); }
 .song b { margin-top: .8rem; }
 .song:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -109,7 +109,7 @@ html { overflow-x: clip; }
 .shot[popovertarget="float"] { --lean: -2.4deg; }
 .shot[popovertarget="sunny-summer-afternoon"] { --lean: 2.2deg; margin-top: 2.5rem; }
 
-/* ---------- A photo up close: a wave of its own color rises over the pond ---------- */
+/* ---------- A photo or a song up close: a wave of its own color rises over the pond ---------- */
 
 .cast {
   --shore: clamp(4.5rem, 14vh, 8.5rem); /* how much of the pond stays in sight */
@@ -145,14 +145,23 @@ html { overflow-x: clip; }
 #everblue-sky { --band: rgb(calc(12.16% - .0718 * var(--dusk)) calc(35.29% - .1919 * var(--dusk)) calc(58.04% - .3375 * var(--dusk))); color: #fafaee; }
 #float { --band: rgb(calc(49.02% - .4577 * var(--dusk)) calc(73.73% - .5952 * var(--dusk)) calc(77.65% - .5407 * var(--dusk))); }
 #sunny-summer-afternoon { --band: rgb(calc(49.41% - .456 * var(--dusk)) calc(65.1% - .5046 * var(--dusk)) calc(81.18% - .58 * var(--dusk))); }
+/* The songs take their colors from their covers */
+#everblue { --band: rgb(calc(11.37% - .071 * var(--dusk)) calc(30.98% - .145 * var(--dusk)) calc(72.16% - .353 * var(--dusk))); color: #fafaee; }
+#where-our-blue-is { --band: rgb(calc(74.9% - .722 * var(--dusk)) calc(90.2% - .741 * var(--dusk)) calc(95.69% - .71 * var(--dusk))); }
 
-.inside { display: grid; grid-template-columns: 5fr 7fr; align-content: safe center; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); height: 100%; max-width: 1240px; margin-inline: auto; padding: 1.5rem 5.5rem 2.5rem var(--gutter); overflow: auto; overscroll-behavior: contain; }
+.inside { display: grid; grid-template-columns: 5fr 7fr; align-content: safe center; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); height: 100%; max-width: 1240px; margin-inline: auto; padding: 1.5rem 5.5rem 2.5rem var(--gutter); overflow: hidden auto; overscroll-behavior: contain; }
 .inside h3 { font-size: clamp(2.1rem, 1.2rem + 3.2vw, 4rem); line-height: 1.08; }
 .inside p { margin: .8rem 0 0; font-size: 1.15rem; }
 .inside .words { max-width: 32ch; margin-top: 1.3rem; font-size: 1.3rem; line-height: 1.45; }
 .inside .more { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin-top: 1.5rem; font-weight: 600; }
 .inside a { color: inherit; }
 .inside img { justify-self: center; width: auto; max-width: 100%; height: auto; max-height: max(260px, calc(100vh - var(--shore) - 5rem)); max-height: max(260px, calc(100dvh - var(--shore) - 5rem)); box-shadow: 0 30px 60px -20px rgb(10 36 60 / .55); }
+/* A song's cover, with the record already sliding out. The room on its right is for the record. */
+.inside .sleeve { --side: max(200px, calc(100vh - var(--shore) - 6rem)); justify-self: center; width: min(78%, 480px, var(--side)); margin-right: 22%; }
+.inside .sleeve img { width: 100%; max-height: none; }
+.inside .sleeve::before { transform: translateX(22%); }
+.cast:popover-open .sleeve::before { animation: slide-out .9s .35s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes slide-out { from { transform: translateX(calc(22% * var(--calm))); } }
 
 .close { position: absolute; z-index: 1; top: .25rem; right: max(1rem, var(--gutter)); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; }
 .close svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
@@ -173,8 +182,12 @@ html { overflow-x: clip; }
 @supports not selector(:popover-open) {
   .cast { display: none; }
 }
+/* A song has no address of its own: there its link goes to YouTube. */
+@supports not selector(:popover-open) {
+  .song + .open { display: block; position: absolute; inset: 0; }
+}
 @supports (not selector(:popover-open)) and selector(:has(a)) {
-  .open { display: block; position: absolute; inset: 0; cursor: zoom-in; }
+  .shot + .open { display: block; position: absolute; inset: 0; cursor: zoom-in; }
   :root:has(#see-nabunturan:target) #nabunturan,
   :root:has(#see-pughawng-langit:target) #pughawng-langit,
   :root:has(#see-everblue-sky:target) #everblue-sky,
@@ -198,7 +211,7 @@ html { overflow-x: clip; }
 
 @media (max-width: 1000px) {
   .likes { grid-template-columns: 1fr 1fr; }
-  .song { align-self: start; }
+  .likes .frame { align-self: start; }
   .shades, .scent { grid-column: 1 / -1; }
   .scent { grid-template-columns: 180px 1fr; align-items: center; }
 }
@@ -212,6 +225,7 @@ html { overflow-x: clip; }
   .inside .words { margin-top: .8rem; font-size: 1.12rem; }
   .inside .more { margin-top: .8rem; }
   .inside img { justify-self: start; max-height: max(260px, calc(100dvh - var(--shore) - 23rem)); }
+  .inside .sleeve { --side: max(200px, calc(100vh - var(--shore) - 25rem)); justify-self: start; }
 }
 @media (max-width: 520px) {
   .prints > div > div { grid-template-columns: minmax(0, 1fr); }

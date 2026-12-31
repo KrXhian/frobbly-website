@@ -211,13 +211,48 @@
         <p>And green. The lighter the better.</p>
         <div role="img" aria-label="Six lily pads, from pale green to sky blue"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <a class="song" href="https://www.youtube.com/watch?v=92ylxOeT1_g" target="_blank" rel="noopener"><span class="sleeve"><img src="images/everblue.svg" alt="" width="300" height="300"></span><b>EVERBLUE</b> Omoinotake</a>
-      <a class="song" href="https://www.youtube.com/watch?v=zuoVd2QNxJo" target="_blank" rel="noopener"><span class="sleeve"><img src="images/where-our-blue-is.svg" alt="" width="300" height="300"></span><b>Where Our Blue Is</b> <span lang="ja">青のすみか</span>, Tatsuya Kitani</a>
+      <div class="frame">
+        <button class="song" popovertarget="everblue" aria-haspopup="dialog"><span class="sleeve"><img src="images/everblue.svg" alt="" width="300" height="300"></span><b>EVERBLUE</b> Omoinotake</button>
+        <a class="open" href="https://www.youtube.com/watch?v=92ylxOeT1_g" target="_blank" rel="noopener" aria-label="EVERBLUE on YouTube"></a>
+      </div>
+      <div class="frame">
+        <button class="song" popovertarget="where-our-blue-is" aria-haspopup="dialog"><span class="sleeve"><img src="images/where-our-blue-is.svg" alt="" width="300" height="300"></span><b>Where Our Blue Is</b> <span lang="ja">青のすみか</span>, Tatsuya Kitani</button>
+        <a class="open" href="https://www.youtube.com/watch?v=zuoVd2QNxJo" target="_blank" rel="noopener" aria-label="Where Our Blue Is on YouTube"></a>
+      </div>
       <div class="scent">
         <img src="images/perfume.svg" alt="A clear perfume bottle with a blue label and a gold cap, beside an orange blossom and half a grapefruit" width="230" height="320">
         <p><b>Neroli &amp; Grapefruit</b> Perfume Dessert London. It smells like the color blue.</p>
       </div>
       <svg class="wave under" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path class="sky" d="M0 70V30C200 66 380 58 600 34S1010 2 1200 22S1370 52 1440 44V70Z"/><path d="M0 70V54C180 30 340 28 560 43S900 64 1120 53S1340 32 1440 42V70Z"/></svg>
+
+      <!-- Each song up close, the same way as the photos below. On older browsers that have
+           no popover, a click on the cover goes straight to YouTube. -->
+      <div class="cast" id="everblue" popover role="dialog" aria-labelledby="everblue-title">
+        <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C200 66 380 58 600 34S1010 2 1200 22S1370 52 1440 44V70Z" opacity=".5"/><path d="M0 70V40C160 10 340 4 560 28S920 68 1120 46S1360 12 1440 24V70Z"/></svg>
+        <button class="close" popovertarget="everblue" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+        <div class="inside">
+          <div>
+            <h3 id="everblue-title">EVERBLUE</h3>
+            <p>Omoinotake, 2021</p>
+            <p class="words">The opening song of <i>Blue Period</i>, an anime about a high school student who falls in love with painting.</p>
+            <p class="more"><a href="https://www.youtube.com/watch?v=92ylxOeT1_g" target="_blank" rel="noopener">Play on YouTube</a></p>
+          </div>
+          <span class="sleeve"><img src="images/everblue.svg" alt="" width="300" height="300"></span>
+        </div>
+      </div>
+      <div class="cast" id="where-our-blue-is" popover role="dialog" aria-labelledby="where-our-blue-is-title">
+        <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C200 66 380 58 600 34S1010 2 1200 22S1370 52 1440 44V70Z" opacity=".5"/><path d="M0 70V40C160 10 340 4 560 28S920 68 1120 46S1360 12 1440 24V70Z"/></svg>
+        <button class="close" popovertarget="where-our-blue-is" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+        <div class="inside">
+          <div>
+            <h3 id="where-our-blue-is-title">Where Our Blue Is</h3>
+            <p><span lang="ja">青のすみか</span>, Tatsuya Kitani, 2023</p>
+            <p class="words">The opening song of the <i>Jujutsu Kaisen</i> episodes about two best friends and their high school days.</p>
+            <p class="more"><a href="https://www.youtube.com/watch?v=zuoVd2QNxJo" target="_blank" rel="noopener">Play on YouTube</a></p>
+          </div>
+          <span class="sleeve"><img src="images/where-our-blue-is.svg" alt="" width="300" height="300"></span>
+        </div>
+      </div>
     </section>
 
     <section aria-labelledby="photographs">
