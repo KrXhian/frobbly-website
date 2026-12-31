@@ -34,6 +34,8 @@ I built the things I kept missing:
 - Your notes are plain Markdown files on your own PC.
 - The AI is optional. You bring your own key, or run a model on your own PC, and there are no credits to buy from us.
 
+Since then, I've found a lot of apps that do almost the same things, and some of them do it better. But I was already way too deep. So I kept improving it, and improving it, and improving it. Apps like this are a dime a dozen, but this is the one I trust the most. Well, partly because I made it.
+
 It's free and open source, it runs on Windows 10 and 11, and you don't need an account. You can [download it here](https://skillweaver.ai/download/).
 
 ## The name is older than the app
